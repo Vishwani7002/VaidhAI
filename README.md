@@ -114,7 +114,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Tesseract OCR Installation
+## Tesseract OCR Installation
 
 Tesseract OCR is required for extracting text from scanned PDF documents. The project supports English and Hindi OCR.
 
