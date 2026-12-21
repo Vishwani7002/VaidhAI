@@ -6,7 +6,7 @@ VAIDH is an Applied AI project designed to demonstrate document processing, info
 
 The project works with a legal document corpus and assessment datasets. It includes a Streamlit application for client-specific document access and meeting-minute generation.
 
-## 2. Main Features
+## 2. Main Features of VAIDH
 
 ### Task 1 – Document Processing and Information Extraction
 - PDF text extraction using PyMuPDF.
@@ -90,9 +90,7 @@ vaidh_app/
 └── screenshots/
 ```
 
-The assessment dataset is maintained separately in `Applied_AI_Student_Pack`.
-
-## 4. Requirements
+## 4. Requirements for VAIDH
 
 - Python 3
 - Tesseract OCR
@@ -116,12 +114,63 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Install Tesseract OCR and its language packs on Ubuntu:
+## Tesseract OCR Installation
+
+Tesseract OCR is required for extracting text from scanned PDF documents. The project supports English and Hindi OCR.
+
+### For Ubuntu / Linux
+
+Update the package list and install Tesseract OCR with English and Hindi language packs:
 
 ```bash
 sudo apt update
 sudo apt install tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin
 ```
+
+Verify the installation:
+
+```bash
+tesseract --version
+tesseract --list-langs
+```
+
+### For Windows
+
+1. Download the Tesseract OCR Windows installer from the [UB Mannheim Tesseract page](https://github.com/UB-Mannheim/tesseract/wiki).
+2. Run the installer.
+3. During installation, select English (`eng`) and Hindi (`hin`) language data.
+4. Add the Tesseract installation directory to the Windows PATH environment variable if it is not added automatically.
+
+Default installation path:
+
+```text
+C:\Program Files\Tesseract-OCR
+```
+
+Verify the installation using Command Prompt or PowerShell:
+
+```powershell
+tesseract --version
+tesseract --list-langs
+```
+
+### Install Python OCR Dependency
+
+Activate your project's virtual environment and run:
+
+```bash
+pip install pytesseract
+```
+
+### OCR Usage
+
+To perform OCR using both English and Hindi language data:
+
+```bash
+tesseract input.png output -l eng+hin
+```
+
+**Note:** Make sure the English and Hindi language packs are installed before running OCR.
 
 Install the English spaCy model:
 
