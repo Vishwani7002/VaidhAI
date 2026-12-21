@@ -8,7 +8,7 @@ The project works with a legal document corpus and assessment datasets. It inclu
 
 ## 2. Main Features of VAIDH
 
-### 1 – Document Processing and Information Extraction
+### 1 . Document Processing and Information Extraction
 - PDF text extraction using PyMuPDF.
 - OCR for scanned documents using Tesseract.
 - English and Hindi OCR support.
@@ -16,7 +16,7 @@ The project works with a legal document corpus and assessment datasets. It inclu
 - Entity evidence offsets and deduplication.
 - OCR evaluation using Character Error Rate (CER).
 
-### 2 – Legal Document Retrieval
+### 2 . Legal Document Retrieval
 - BM25 sparse retrieval.
 - TF-IDF and Truncated SVD semantic retrieval.
 - Hybrid retrieval using Reciprocal Rank Fusion.
@@ -24,7 +24,7 @@ The project works with a legal document corpus and assessment datasets. It inclu
 - Retrieval evaluation using Recall@5 and MRR@5.
 - Evidence graph generation for selected legal queries.
 
-### 3 – Passage Reranking
+### 3 . Passage Reranking
 - Creation of training and validation passage pairs.
 - Logistic Regression-based passage reranking.
 - Comparison of two model configurations.
@@ -41,7 +41,7 @@ The project works with a legal document corpus and assessment datasets. It inclu
 - Meeting-minute generation.
 - Failure simulation and cache isolation.
 
-### 5 – Performance Benchmarking
+### 5 . Performance Benchmarking
 - Baseline and optimized BM25 benchmarking.
 - Precomputed document term frequencies.
 - Query latency measurement.
@@ -97,7 +97,7 @@ vaidh_app/
 - English and Hindi Tesseract language data
 - Python packages listed in `requirements.txt`
 
-## 5. Installation
+## 5. Installation and Setup
 
 Clone or copy the project and enter its directory.
 
@@ -114,7 +114,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Tesseract OCR Installation
+Tesseract OCR Installation
 
 Tesseract OCR is required for extracting text from scanned PDF documents. The project supports English and Hindi OCR.
 
