@@ -242,22 +242,7 @@ The optimization precomputes document term frequencies instead of repeatedly cal
 - Rankings remained identical.
 - Separate peak process RAM: 191.9 MB baseline and 195.7 MB optimized.
 
-## 10. Evaluation Reports
-
-Generated reports are stored in the `reports/` directory.
-
-Important reports include:
-
-- `ocr_evaluation_results.txt`
-- `retrieval_evaluation.txt`
-- `task2_report.txt`
-- `reranker_evaluation.txt`
-- `claim_checker_report.txt`
-- `meeting_classifier_public_eval.txt`
-- `task4_report.txt`
-- `performance_report.txt`
-
-## 11. Limitations
+## 10. Limitations
 
 - The dense retrieval implementation uses TF-IDF with Truncated SVD, not a neural embedding model.
 - The reranker is a Logistic Regression-based prototype.
@@ -269,6 +254,4 @@ Important reports include:
 - Peak RAM figures measure the whole Python process, not isolated index memory.
 - Larger-scale performance has not been established.
 
-## 12. Important Note
 
-This project is an academic Applied AI prototype. Its outputs are intended for assessment and demonstration, not as a substitute for professional legal advice or independent verification of legal evidence.
