@@ -168,9 +168,6 @@ Verify the installation:
 ```bash
 python -c "import streamlit, fitz, pytesseract, spacy, sklearn, numpy, pandas"
 ```
-
-**Note:** Add `spacy` to `requirements.txt` because the entity extraction implementation uses it. Tesseract and its language packs are system dependencies and must be installed separately.
-
 ## 5. Dataset Placement
 
 The application expects the supplied assignment dataset pack to be available alongside the application directory.
@@ -198,8 +195,6 @@ Vaidh_Project/
 Keep the supplied dataset structure and filenames unchanged.
 
 The application uses paths relative to the project and dataset directories. If the dataset is placed elsewhere, update the corresponding data paths in the source configuration.
-
-Do not upload confidential client data, credentials, or private documents to a public repository.
 
 ## 6. PDF Processing and Index Preparation
 
