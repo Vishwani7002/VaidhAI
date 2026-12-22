@@ -1,4 +1,4 @@
-# Vaidh – Applied AI Legal Document Assistant
+# Vaidh – An Evidence-Grounded AI Assistant for Legal Document Analysis
 
 ## 1. Project Overview
 
