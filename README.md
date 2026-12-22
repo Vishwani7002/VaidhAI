@@ -1,546 +1,68 @@
-# Vaidh – An Evidence-Grounded AI Assistant for Legal Document Analysis
+Vaidh 
+Vaidh is a local applied AI project for legal document review and research. It is designed to help a user compare what parties say, find relevant material in a supplied legal corpus, and open the source behind each result.
 
-## 1. Project Overview
+Project status — PDF intake, payment comparison, and legal research are implemented. Passage reranker and meeting model training are pending.
 
-Vaidh is a local AI-assisted legal document analysis application developed as part of the Applied AI assignment.
+Development setup
+From the repository root on Windows, use Python 3.10 to create and verify the virtual environment. Python 3.10.11 was used for the initial setup.
 
-The system provides document processing, OCR, entity extraction, legal document retrieval, passage reranking, claim checking, meeting-role classification, and client-specific document handling.
+python --version
+python -m venv .venv
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+Open the local URL printed by Streamlit. Start in Client A, click a payment value to reveal its source, then select the corrected reply and use Open original reply citation to inspect the earlier version. Shared PDFs contains the four assigned public pages and a button to import the supplied Hindi duplicate.
 
-The application is built using Python and Streamlit. It is designed to run locally without requiring paid APIs or personal cloud accounts.
+English and Hindi OCR
+Run setup once from an internet-enabled terminal. It fetches the English and Hindi model files into .vaidh/ocr/tessdata and uses native Tesseract when available. With Node.js and npm available, it can also install Tesseract.js under .vaidh/ocr/ without a system-wide Tesseract install. Tesseract language data · Tesseract.js local installation
 
-### Main Features of VAIDH
+.\.venv\Scripts\python.exe -m vaidh.setup_ocr
+.\.venv\Scripts\python.exe -m vaidh.evaluate_intake --ocr
+For a manual download, save eng.traineddata and hin.traineddata to .vaidh/ocr/tessdata/ and rerun setup. To use a native executable outside PATH, set VAIDH_TESSERACT to its full path. OCR runs locally on the page image. In the source viewer, choose Automatic for fallback on blank or damaged native text, or choose OCR to read the rendered page directly.
 
-- PDF text extraction and OCR for English and Hindi.
-- Named entity extraction for legal documents.
-- Sparse and dense-style retrieval using BM25 and TF-IDF with Latent Semantic Analysis (LSA).
-- Hybrid retrieval using Reciprocal Rank Fusion (RRF).
-- Passage relevance reranking.
-- Evidence graph generation.
-- Rules-based legal claim checking.
-- Meeting-role classification.
-- Extractive meeting minutes generation.
-- Client-specific document and meeting isolation.
-- Document version handling and matter-specific caching.
-- Failure simulation and evaluation reporting.
+With both local models installed, Vaidh uses Hindi first and English second on Hindi pages so it can read Latin invoice references. The two-page Tesseract.js benchmark recorded 0 edits in 318 reference characters for English (0% CER) and 2 edits in 307 for Hindi (0.65% CER). Both scans preserved the invoice reference, payment amounts, and negation. Character counts use Unicode NFC and collapsed whitespace.
 
-## 2. Project Structure
+The bundled PDFs keep their manifest IDs and versions. New uploads and their aliases are held in the active Streamlit session. The payment extractor covers explicit English assertions and leaves missing dates blank.
 
-```text
-vaidh_app/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-│
-├── src/
-│   ├── pdf_processor.py
-│   ├── process_assignment_pdfs.py
-│   ├── entity_extractor.py
-│   ├── deduplicate_entities.py
-│   ├── retrieval.py
-│   ├── evidence_graph.py
-│   ├── prepare_reranker_passages.py
-│   ├── prepare_reranker_dev.py
-│   ├── create_reranker_training_pairs.py
-│   ├── create_reranker_validation_pairs.py
-│   ├── train_reranker.py
-│   ├── train_meeting_classifier.py
-│   ├── compare_meeting_models.py
-│   ├── evaluate_meeting_classifier.py
-│   ├── evaluate_ocr.py
-│   ├── claim_checker.py
-│   └── scenario_manager.py
-│
-├── models/
-│   └── meeting_role_classifier.pkl
-│
-├── reports/
-│   ├── assignment_extracted_pages.jsonl
-│   ├── entities.jsonl
-│   ├── entities_deduplicated.jsonl
-│   ├── retrieval_results.json
-│   ├── retrieval_evaluation.txt
-│   ├── evidence_graph.json
-│   ├── reranker_training_pairs.jsonl
-│   ├── reranker_validation_pairs.jsonl
-│   ├── reranker_evaluation.json
-│   ├── reranker_evaluation.txt
-│   ├── meeting_classifier_dev.txt
-│   ├── meeting_classifier_public_eval.txt
-│   ├── claim_checker_report.txt
-│   ├── ocr_evaluation_results.txt
-│   ├── scenario_results.json
-│   └── other evaluation outputs
-│
-└── data/
-    └── [supplied assignment data is stored separately]
-```
+Local data
+If you have the supplied assessment pack, place its data/ directory at the repository root and retain the directory structure. The assessment materials and data stay local and are ignored by Git.
 
-The `data/` directory shown above refers to the supplied dataset structure. The original dataset pack is maintained separately from the application repository.
+Path	Purpose
+data/clean_corpus/	Shared search corpus with 244 records and case-family split metadata.
+data/raw_pdfs/	Statute PDFs and English and Hindi scans for extraction checks.
+data/matters/	Synthetic client documents, including original and corrected versions.
+data/meetings/	Source transcripts and labeled train, development, and public evaluation splits.
+data/evaluation/ and data/references/	Search, OCR, and evidence-checking fixtures.
+data/required_inputs.json defines the required PDFs and physical page numbers. The separately supplied DATA_FORMAT.md describes the record schemas and source offsets.
 
-## 3. Requirements
+Legal research
+Build the local dense index and run the benchmark from the repository root.
 
-### Software
+.\.venv\Scripts\python.exe -m vaidh.search_index
+.\.venv\Scripts\python.exe -m vaidh.evaluate_search
+Add --download to the first command to fetch the pinned sentence-transformers/all-MiniLM-L6-v2 snapshot. This also restores a missing model when the embeddings already exist. Indexing uses the CPU by default. Add --device cuda for index construction if your PyTorch installation and GPU support it. The app serves search on the CPU and offers Sparse search when the dense model or index is unavailable. Generated embeddings and evaluation output are stored in the ignored .vaidh/ directory.
 
-- Linux or another supported operating system.
-- Python 3.14 (development environment).
-- pip.
-- Git.
-- Tesseract OCR.
-- English and Hindi Tesseract language data.
-- Streamlit.
+Open Legal research in Streamlit, then enter a question or select one of the supplied evaluation questions. In Client A, Client A petition derives a question from the PDF and searches the same public corpus. Compare graph off and on is available with Hybrid. Select an answer citation or passage to inspect its exact corpus text and the original physical PDF page where a source mapping exists.
 
-### Python Libraries
+Sparse uses BM25, Dense uses normalized MiniLM embeddings, and Hybrid combines their ranks using reciprocal rank fusion. Court, date, and document-type filters apply before ranking and to graph results. A court or date constraint excludes a record with unknown metadata for that constraint. The ten-case evaluation matches a retrieved passage by document ID and text hash, with at least half the reference span covered. It saves top-five results and computes Recall@5 and MRR@5. Graph evaluation uses Q01, Q08, and Q09 with one ten-record graph. The extractive answers show exact source excerpts and can leave a question unanswered when the retrieved passages provide too little evidence.
 
-| Dependency | Purpose |
-|---|---|
-| streamlit | Web application |
-| pymupdf | PDF text extraction |
-| pytesseract | OCR integration |
-| pillow | Image processing |
-| pandas | Data handling |
-| numpy | Numerical computation |
-| scikit-learn | Machine learning and retrieval |
-| matplotlib | Visualisation |
-| spacy | English NLP and entity extraction |
+The full index covers 244 records and 1,000,000 words across 8,795 passages. The ten-case run produced these results.
 
-### System Dependencies
+Method	Recall@5	MRR@5
+Sparse	0.500	0.433
+Dense	0.300	0.300
+Hybrid	0.550	0.360
+With the graph enabled, mean MRR@5 on the three graph cases rose from 0.400 to 0.500 and Recall@5 stayed at 0.667. The supporting passage for Q01 moved from fifth to second. In Q08, all methods ranked the expected judgment first, but none of their top five passages covered half the reference span. The per-case rankings and source offsets are saved to .vaidh/search-evaluation.json.
 
-On Ubuntu/Debian:
+Intake checks
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m vaidh.evaluate_intake
+.\.venv\Scripts\python.exe -m vaidh.evaluate_intake --ocr
+The native entity check matched 13 of 17 annotated spans across two supplied pages (100% precision, 76.5% recall, 86.7% F1). The four misses were organization mentions in headings or outside the rule's subject position. This sample covers amounts, dates, and organizations. With Tesseract installed, --ocr also reports per-scan character error rates using Unicode NFC and collapsed whitespace.
 
-```bash
-sudo apt update
-sudo apt install tesseract-ocr
-sudo apt install tesseract-ocr-eng
-sudo apt install tesseract-ocr-hin
-```
-
-Verify OCR installation:
-
-```bash
-tesseract --version
-tesseract --list-langs
-```
-
-## 4. Installation
-
-Clone the application repository:
-
-```bash
-git clone https://github.com/Vishwani7002/VaidhAI.git
-cd vaidh_app
-```
-
-Create a virtual environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-Upgrade pip:
-
-```bash
-python -m pip install --upgrade pip
-```
-
-Install Python dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Install spaCy if it is not already listed in `requirements.txt`:
-
-```bash
-pip install spacy
-```
-
-Download the English spaCy model:
-
-```bash
-python -m spacy download en_core_web_sm
-```
-
-Verify the installation:
-
-```bash
-python -c "import streamlit, fitz, pytesseract, spacy, sklearn, numpy, pandas"
-```
-## 5. Dataset Placement
-
-The application expects the supplied assignment dataset pack to be available alongside the application directory.
-
-Expected layout:
-
-```text
-Vaidh_Project/
-│
-├── vaidh_app/
-│   ├── app.py
-│   ├── src/
-│   ├── models/
-│   └── reports/
-│
-└── Applied_AI_Student_Pack/
-    └── data/
-        ├── raw_pdfs/
-        ├── clean_corpus/
-        ├── references/
-        ├── meetings/
-        └── matters/
-```
-
-Keep the supplied dataset structure and filenames unchanged.
-
-The application uses paths relative to the project and dataset directories. If the dataset is placed elsewhere, update the corresponding data paths in the source configuration.
-
-## 6. PDF Processing and Index Preparation
-
-Activate the virtual environment and move to the application directory:
-
-```bash
-cd vaidh_app
-source .venv/bin/activate
-```
-
-Process the assignment PDFs:
-
-```bash
-python src/process_assignment_pdfs.py
-```
-
-This extracts the selected statutory pages, controlled OCR scans, and client document pages.
-
-The extracted page data is saved in:
-
-```text
-reports/assignment_extracted_pages.jsonl
-```
-
-Run entity extraction:
-
-```bash
-python src/entity_extractor.py
-```
-
-Run entity deduplication:
-
-```bash
-python src/deduplicate_entities.py
-```
-
-The retrieval pipeline reads the supplied clean corpus:
-
-```text
-Applied_AI_Student_Pack/data/clean_corpus/documents.jsonl
-```
-
-Run retrieval:
-
-```bash
-python src/retrieval.py
-```
-
-The retrieval implementation constructs its sparse and latent-semantic representations from the corpus during execution. It uses BM25 and TF-IDF with Truncated SVD rather than a separately downloaded neural embedding model.
-
-The retrieval outputs are written to the `reports/` directory.
-
-## 7. Reranker Training and Reproduction
-
-The reranker uses a lightweight scikit-learn classification approach to estimate passage relevance.
-
-### Training data preparation
-
-Prepare training passages:
-
-```bash
-python src/prepare_reranker_passages.py
-```
-
-Prepare validation passages:
-
-```bash
-python src/prepare_reranker_dev.py
-```
-
-Create training pairs:
-
-```bash
-python src/create_reranker_training_pairs.py
-```
-
-Create validation pairs:
-
-```bash
-python src/create_reranker_validation_pairs.py
-```
-
-The training dataset contains 60 relevance pairs across 10 questions and five training case families. Training and validation case families are separated.
-
-The supplied evaluation queries Q01–Q10 are excluded from reranker training.
-
-### Train both configurations
-
-```bash
-python src/train_reranker.py
-```
-
-The script compares two configurations:
-
-| Configuration | Logistic Regression C |
-|---|---:|
-| A | 0.1 |
-| B | 1.0 |
-
-The script evaluates both configurations using validation MRR@5 and selects the better configuration.
-
-The current validation results were:
-
-| Configuration | Validation MRR@5 |
-|---|---:|
-| A | 0.8667 |
-| B | 0.9000 |
-
-The script saves the evaluation outputs and hybrid reranking results under `reports/`.
-
-The reranker is reproduced by running the training script. It is not currently distributed as a separate saved model checkpoint.
-
-### Ablation and comparison
-
-The reranker evaluation compares:
-
-- Hybrid retrieval.
-- Pure reranker ranking.
-- Hybrid retrieval combined with reranker scores.
-
-Current results:
-
-| Method | MRR@5 | Recall@5 |
-|---|---:|---:|
-| Hybrid | 0.9000 | 1.0000 |
-| Pure reranker | 0.6250 | Not used as the primary comparison |
-| Hybrid + reranker fusion | 0.9000 | 1.0000 |
-
-The reranker fusion retained the hybrid baseline performance but did not improve MRR@5 in the current evaluation.
-
-## 8. Meeting Classifier Training and Evaluation
-
-The meeting classifier predicts one of 12 primary roles for meeting transcript spans.
-
-Training and evaluation data are separated into:
-
-- Training: 80 meetings.
-- Development: 10 meetings.
-- Public evaluation: 10 meetings.
-
-Train the meeting classifier:
-
-```bash
-python src/train_meeting_classifier.py
-```
-
-Compare model configurations:
-
-```bash
-python src/compare_meeting_models.py
-```
-
-The selected model is saved to:
-
-```text
-models/meeting_role_classifier.pkl
-```
-
-Evaluate the model:
-
-```bash
-python src/evaluate_meeting_classifier.py
-```
-
-The current public evaluation results are:
-
-| Metric | Result |
-|---|---:|
-| Accuracy | 0.5905 |
-| Macro-F1 | 0.5912 |
-
-The classifier uses word-level and character-level TF-IDF features with Logistic Regression.
-
-The Streamlit application and evaluation scripts load the saved meeting classifier checkpoint where required.
-
-## 9. OCR Evaluation
-
-Run:
-
-```bash
-python src/evaluate_ocr.py
-```
-
-The evaluation uses controlled English and Hindi OCR examples and calculates Character Error Rate (CER).
-
-Current results:
-
-| Evaluation | CER |
-|---|---:|
-| English exact CER | 1.25% |
-| Hindi exact CER | 1.95% |
-| Overall exact CER | 1.59% |
-
-These results apply to the two controlled synthetic OCR pages and should not be interpreted as general accuracy across all legal documents.
-
-## 10. Claim Checker and Scenario Evaluation
-
-Run the claim checker:
-
-```bash
-python src/claim_checker.py
-```
-
-The current test set contains nine claim checks. The implementation distinguishes supported party assertions, unsupported attribution, changed document versions, missing information, conflicting accounts, and incorrect matter evidence.
-
-The current supplied test set achieved 9/9 correct classifications. This is a test-set result, not a measure of general legal reasoning accuracy.
-
-Run the scenario checks:
-
-```bash
-python src/scenario_manager.py
-```
-
-The scenario tests cover:
-
-- Duplicate document handling.
-- Corrected document versions.
-- Matter A and Matter B isolation.
-- Meeting record access restrictions.
-- Simulated model failure.
-- Privacy checks.
-
-Results are saved to:
-
-```text
-reports/scenario_results.json
-```
-
-## 11. Evidence Graph Generation
-
-Run:
-
-```bash
-python src/evidence_graph.py
-```
-
-The evidence graph connects retrieval queries, supporting passages, judgments, case families, and reported citations.
-
-Outputs include:
-
-```text
-reports/evidence_graph.json
-reports/evidence_graph.dot
-reports/evidence_graph.mmd
-```
-
-## 12. Running the Application
-
-Start the Streamlit application:
-
-```bash
-streamlit run app.py
-```
-
-Open the local URL printed in the terminal, normally:
-
-```text
-http://localhost:8501
-```
-
-The application supports client selection, document viewing, version selection, meeting transcript access, generated minutes, and client-specific cache clearing.
-
-The application runs locally and does not require paid API access.
-
-## 13. Resetting the Demo
-
-To reset the demo:
-
-1. Stop Streamlit using `Ctrl + C`.
-2. Restart the application:
-
-```bash
-streamlit run app.py
-```
-
-3. Select the required client.
-4. Use the application's cache-clearing control if you want to clear that client's in-memory cached results.
-
-The scenario manager uses in-memory matter-specific caching. Restarting the application clears this cache.
-
-Generated evaluation reports and trained model files are not deleted by restarting Streamlit.
-
-## 14. Reproducibility and Preparation Time
-
-The supplied dataset is provided separately and is not included in this application repository.
-
-A fresh setup requires:
-
-1. Downloading or obtaining the supplied assignment dataset.
-2. Installing Python dependencies.
-3. Installing Tesseract and language data.
-4. Extracting PDF pages and preparing text.
-5. Preparing retrieval and reranker data.
-6. Training the meeting classifier and reranker.
-7. Running the evaluation scripts.
-
-## 15. Hardware and Software Used
-
-Development environment:
-
-- Operating system: Ubuntu Linux.
-- Programming language: Python.
-- Interface: Streamlit.
-- Machine-learning framework: scikit-learn.
-- PDF processing: PyMuPDF.
-- OCR engine: Tesseract.
-- NLP: spaCy.
-
-The implementation uses CPU-compatible scikit-learn models and does not require a dedicated GPU.
-
-Record the exact processor, RAM, Python version, and operating-system version used for the final reproducibility test.
-
-## 16. Reused Libraries and External Tools
-
-This project uses established open-source libraries rather than implementing every underlying algorithm from scratch.
-
-- Streamlit for the application interface.
-- PyMuPDF for PDF processing.
-- Tesseract OCR for text recognition.
-- spaCy for NLP processing.
-- scikit-learn for classification, TF-IDF, SVD, and Logistic Regression.
-- NumPy and Pandas for data processing.
-- Matplotlib for visualisation.
-
-The BM25 scoring and Reciprocal Rank Fusion logic are implemented in the project retrieval code.
-
-## 17. Limitations and Unfinished Work
-
-The following limitations should be considered:
-
-1. Hindi named-entity recognition is not fully implemented.
-2. Dense retrieval uses TF-IDF and Truncated SVD (LSA), not neural sentence embeddings.
-3. The reranker did not improve MRR@5 over the hybrid baseline in the current evaluation.
-4. The 60 training relevance examples are curated, but should not be described as individually manually verified unless that review has been completed.
-5. Meeting classification has weaker performance for some labels, particularly FACT and DOCUMENT_STATUS.
-6. Meeting minutes are generated using extractive rules and require human review.
-7. The claim checker is a transparent rules-based prototype, not a general-purpose legal reasoning system.
-8. The OCR evaluation uses only two controlled synthetic pages.
-9. The supplied retrieval relevance labels are not exhaustive; retrieving all supplied positive passages does not establish general legal-answer accuracy.
-10. The application cache is in memory and is cleared when the application process restarts.
-11. A fresh-copy installation and reproduction test must be completed before claiming that the entire workflow has been independently reproduced.
-
-## 18. Conclusion
-
-Vaidh demonstrates a local applied-AI workflow for legal document processing, retrieval, reranking, claim checking, meeting analysis, and client-specific information handling.
-
-The implementation combines traditional information retrieval, machine-learning classification, OCR, document processing, and rule-based checks in a locally runnable application.
-
-The evaluation reports document both the current performance and the limitations of the implemented components.
+Project scope
+Extract text and key details from PDFs. Detect identical uploads and keep citations tied to the document version and source location, including after a correction.
+Compare sparse, dense, and hybrid retrieval. Answer typed and petition-derived questions with sources, and measure whether following links between legal sources improves retrieval.
+Train a passage relevance scorer from checked question–passage pairs. Hold out whole case families for validation and compare both model configurations on the same public candidate pools.
+Compare payment assertions against their cited passages and preserve missing values. Fine-tune a contextual meeting-role classifier and use predicted roles to produce source-linked minutes.
+Apply matter scope to documents, transcripts, minutes, and cached results. Check version changes and failure handling, and measure retrieval quality, latency, and memory.
