@@ -5,7 +5,14 @@ from pathlib import Path
 
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-DATASET_DIR = PROJECT_DIR.parent / "Applied_AI_Student_Pack"
+LOCAL_DATASET_DIR = PROJECT_DIR.parent / "Applied_AI_Student_Pack"
+DEMO_DATASET_DIR = PROJECT_DIR / "demo_data"
+
+DATASET_DIR = (
+    LOCAL_DATASET_DIR
+    if LOCAL_DATASET_DIR.is_dir()
+    else DEMO_DATASET_DIR
+)
 DATA_DIR = DATASET_DIR / "data"
 MANIFEST_PATH = DATA_DIR / "document_manifest.json"
 REPORT_DIR = PROJECT_DIR / "reports"
@@ -425,6 +432,26 @@ def generate_meeting_minutes(matter_id, meeting_id):
 
     return minutes
 
+
+def process_uploaded_pdf(matter_id, pdf_path):
+    """Process a PDF uploaded by the selected client."""
+
+    if matter_id not in ("matter-a", "matter-b"):
+        raise ScenarioError("Unknown client matter")
+
+    upload_dir = (PROJECT_DIR / "uploads" / matter_id).resolve()
+    pdf_path = Path(pdf_path).resolve()
+
+    # Ensure the PDF belongs to the selected client's upload folder.
+    if pdf_path.parent != upload_dir:
+        raise ScenarioError("Upload belongs to a different client")
+
+    if not pdf_path.is_file() or pdf_path.suffix.lower() != ".pdf":
+        raise ScenarioError("Valid PDF file not found")
+
+    from pdf_processor import process_pdf
+
+    return process_pdf(pdf_path)
 
 if __name__ == "__main__":
     run_scenarios()

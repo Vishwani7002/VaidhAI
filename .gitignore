@@ -17,3 +17,7 @@ __pycache__/
 reports/
 logs/
 screenshots/
+
+# Uploaded client documents and local backups
+uploads/
+app_backup.py
