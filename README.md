@@ -1,4 +1,4 @@
-# VAIDH – Applied AI Legal Assistant
+# ⚖️ VAIDH – Applied AI Legal Assistant
 
 ## 1. About Project
 
