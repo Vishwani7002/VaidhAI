@@ -124,12 +124,4 @@ Use the supplied training and development splits. Keep public evaluation data se
 
 Evaluation outputs are stored in `reports/`. The saved meeting classifier is `models/meeting_role_classifier.pkl`.
 
-## Limitations
-
-- Hindi named-entity extraction is limited.
-- Retrieval evaluation uses a small set of supplied questions.
-- The passage reranker did not outperform the hybrid baseline.
-- Meeting classification performance varies across labels.
-- Claim checking and generated meeting minutes require human review.
-
 Vaidh is an applied AI prototype for evidence organization and legal document research, not a replacement for professional legal judgment.
