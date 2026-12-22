@@ -537,7 +537,7 @@ The following limitations should be considered:
 10. The application cache is in memory and is cleared when the application process restarts.
 11. A fresh-copy installation and reproduction test must be completed before claiming that the entire workflow has been independently reproduced.
 
-## 18 Conclusion
+## 18. Conclusion
 
 Vaidh demonstrates a local applied-AI workflow for legal document processing, retrieval, reranking, claim checking, meeting analysis, and client-specific information handling.
 
