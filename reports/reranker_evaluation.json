@@ -1,0 +1,111 @@
+{
+  "validation": {
+    "baseline_mrr_at_5": 0.9,
+    "configuration_mrr_at_5": {
+      "A_C0.1": 0.8666666666666666,
+      "B_C1.0": 0.9
+    },
+    "best_configuration": "B_C1.0",
+    "best_validation_mrr_at_5": 0.9
+  },
+  "retrieval_evaluation": {
+    "hybrid_mrr_at_5": 0.9,
+    "pure_reranker_mrr_at_5": 0.625,
+    "hybrid_plus_reranker_mrr_at_5": 0.9,
+    "hybrid_recall_at_5": 1.0,
+    "hybrid_plus_reranker_recall_at_5": 1.0,
+    "per_query": [
+      {
+        "query_id": "Q01",
+        "hybrid_reciprocal_rank": 0.5,
+        "pure_reranker_reciprocal_rank": 0.3333333333333333,
+        "reranked_reciprocal_rank": 0.5,
+        "relevant_documents": [
+          "sc-796c056cd27c4167"
+        ]
+      },
+      {
+        "query_id": "Q02",
+        "hybrid_reciprocal_rank": 0.5,
+        "pure_reranker_reciprocal_rank": 0.3333333333333333,
+        "reranked_reciprocal_rank": 0.5,
+        "relevant_documents": [
+          "sc-7e4e483983b04ca5"
+        ]
+      },
+      {
+        "query_id": "Q03",
+        "hybrid_reciprocal_rank": 1.0,
+        "pure_reranker_reciprocal_rank": 1.0,
+        "reranked_reciprocal_rank": 1.0,
+        "relevant_documents": [
+          "sc-2438a5933b0f5db1"
+        ]
+      },
+      {
+        "query_id": "Q04",
+        "hybrid_reciprocal_rank": 1.0,
+        "pure_reranker_reciprocal_rank": 0.3333333333333333,
+        "reranked_reciprocal_rank": 1.0,
+        "relevant_documents": [
+          "sc-efbf193a24e75f12"
+        ]
+      },
+      {
+        "query_id": "Q05",
+        "hybrid_reciprocal_rank": 1.0,
+        "pure_reranker_reciprocal_rank": 1.0,
+        "reranked_reciprocal_rank": 1.0,
+        "relevant_documents": [
+          "sc-4c4284c9c3e39208"
+        ]
+      },
+      {
+        "query_id": "Q06",
+        "hybrid_reciprocal_rank": 1.0,
+        "pure_reranker_reciprocal_rank": 1.0,
+        "reranked_reciprocal_rank": 1.0,
+        "relevant_documents": [
+          "sc-abaf0e20b5b849c1"
+        ]
+      },
+      {
+        "query_id": "Q07",
+        "hybrid_reciprocal_rank": 1.0,
+        "pure_reranker_reciprocal_rank": 0.5,
+        "reranked_reciprocal_rank": 1.0,
+        "relevant_documents": [
+          "sc-8fcec41b4f558d04"
+        ]
+      },
+      {
+        "query_id": "Q08",
+        "hybrid_reciprocal_rank": 1.0,
+        "pure_reranker_reciprocal_rank": 0.25,
+        "reranked_reciprocal_rank": 1.0,
+        "relevant_documents": [
+          "sc-cda23a965265eca6"
+        ]
+      },
+      {
+        "query_id": "Q09",
+        "hybrid_reciprocal_rank": 1.0,
+        "pure_reranker_reciprocal_rank": 1.0,
+        "reranked_reciprocal_rank": 1.0,
+        "relevant_documents": [
+          "statute-contract-extract"
+        ]
+      },
+      {
+        "query_id": "Q10",
+        "hybrid_reciprocal_rank": 1.0,
+        "pure_reranker_reciprocal_rank": 0.5,
+        "reranked_reciprocal_rank": 1.0,
+        "relevant_documents": [
+          "sc-ab2a746e4d3deaf9",
+          "sc-efbf193a24e75f12"
+        ]
+      }
+    ]
+  }
+}

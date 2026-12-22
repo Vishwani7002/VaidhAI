@@ -1,0 +1,35 @@
+{
+  "hardware": {
+    "processor": "13th Gen Intel(R) Core(TM) i5-1334U",
+    "system_ram_mb": 7067.4,
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "corpus_documents": 244,
+  "evaluation_queries": 10,
+  "repetitions": 3,
+  "query_cache_used": false,
+  "dense_index_build_seconds": 2.715782704999583,
+  "dense_features": 45985,
+  "svd_dimensions": 100,
+  "baseline": {
+    "index_build_seconds": 0.17565097199985757,
+    "average_query_ms": 42.960828533432505,
+    "median_query_ms": 40.85293200023443,
+    "total_query_seconds": 1.2888248560029751,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9
+  },
+  "optimized": {
+    "index_build_seconds": 0.19752672200047527,
+    "average_query_ms": 13.104182633469463,
+    "median_query_ms": 12.314423999669089,
+    "total_query_seconds": 0.3931254790040839,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9
+  },
+  "rankings_identical": true,
+  "query_latency_speedup": 3.2784058140113235,
+  "current_rss_mb": 280.1015625,
+  "peak_process_ram_mb": 361.828125
+}

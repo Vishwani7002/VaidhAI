@@ -1,0 +1,36 @@
+TASK 3 - PASSAGE RERANKER EVALUATION
+
+Training pairs: 60
+Training questions: 10
+Training case families: 5
+Validation pairs: 23
+Validation case families: 5
+
+Validation configurations:
+A_C0.1: MRR@5 = 0.8667
+B_C1.0: MRR@5 = 0.9000
+
+Baseline validation MRR@5: 0.9000
+Best configuration: B_C1.0
+Best validation MRR@5: 0.9000
+
+Retrieval ranking comparison:
+Hybrid MRR@5: 0.9000
+Pure reranker MRR@5: 0.6250
+Hybrid + reranker fusion MRR@5: 0.9000
+Hybrid Recall@5: 1.0000
+Hybrid + reranker fusion Recall@5: 1.0000
+
+Per-query reciprocal ranks:
+Q01: Hybrid=0.5000, PureReranker=0.3333, HybridFusion=0.5000
+Q02: Hybrid=0.5000, PureReranker=0.3333, HybridFusion=0.5000
+Q03: Hybrid=1.0000, PureReranker=1.0000, HybridFusion=1.0000
+Q04: Hybrid=1.0000, PureReranker=0.3333, HybridFusion=1.0000
+Q05: Hybrid=1.0000, PureReranker=1.0000, HybridFusion=1.0000
+Q06: Hybrid=1.0000, PureReranker=1.0000, HybridFusion=1.0000
+Q07: Hybrid=1.0000, PureReranker=0.5000, HybridFusion=1.0000
+Q08: Hybrid=1.0000, PureReranker=0.2500, HybridFusion=1.0000
+Q09: Hybrid=1.0000, PureReranker=1.0000, HybridFusion=1.0000
+Q10: Hybrid=1.0000, PureReranker=0.5000, HybridFusion=1.0000
+
+Caution: retrieval reference labels are known positive anchors, not exhaustive relevance judgments. Metrics measure retrieval of supplied reference documents, not legal-answer correctness.

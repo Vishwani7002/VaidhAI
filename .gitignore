@@ -14,7 +14,6 @@ __pycache__/
 .DS_Store
 
 # Client-specific and assessment evidence
-reports/
 logs/
 screenshots/
 

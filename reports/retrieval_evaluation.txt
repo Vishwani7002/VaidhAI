@@ -1,0 +1,19 @@
+TASK 2 - RETRIEVAL EVALUATION
+=============================================
+
+Corpus documents: 244
+Evaluation questions: 10
+Retrieval methods: BM25, LSA dense, Hybrid RRF
+
+BM25
+Recall@5: 0.9500
+MRR@5: 0.9500
+
+DENSE
+Recall@5: 1.0000
+MRR@5: 0.8750
+
+HYBRID
+Recall@5: 1.0000
+MRR@5: 0.9000
+

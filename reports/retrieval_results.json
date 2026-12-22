@@ -1,0 +1,832 @@
+[
+  {
+    "query_id": "Q01",
+    "question": "What limit does Section 74 place on compensation for a contractual penalty?",
+    "eligible_documents": 139,
+    "bm25": [
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 21.42925325797652
+      },
+      {
+        "document_id": "sc-796c056cd27c4167",
+        "title": "Fateh Chand vs Balkishan Das",
+        "score": 17.40618079089666
+      },
+      {
+        "document_id": "sc-7e4e483983b04ca5",
+        "title": "Maula Bux vs Union Of India",
+        "score": 16.56027122122609
+      },
+      {
+        "document_id": "sc-26aa2adfaf277f30",
+        "title": "Maula Bux vs Union Of India (Uoi)",
+        "score": 16.497233124234654
+      },
+      {
+        "document_id": "sc-20b8205f2493d30c",
+        "title": "Central Bank Of India vs Ravindra And Ors",
+        "score": 10.64963341521037
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 0.7394821207019506
+      },
+      {
+        "document_id": "sc-796c056cd27c4167",
+        "title": "Fateh Chand vs Balkishan Das",
+        "score": 0.7253643216722794
+      },
+      {
+        "document_id": "sc-26aa2adfaf277f30",
+        "title": "Maula Bux vs Union Of India (Uoi)",
+        "score": 0.6372817039410317
+      },
+      {
+        "document_id": "sc-7e4e483983b04ca5",
+        "title": "Maula Bux vs Union Of India",
+        "score": 0.6317214645828398
+      },
+      {
+        "document_id": "sc-f779aac6b4d00d4a",
+        "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+        "score": 0.29656266250624763
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "score": 0.03278688524590164,
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+      },
+      {
+        "document_id": "sc-796c056cd27c4167",
+        "score": 0.03225806451612903,
+        "title": "Fateh Chand vs Balkishan Das"
+      },
+      {
+        "document_id": "sc-7e4e483983b04ca5",
+        "score": 0.03149801587301587,
+        "title": "Maula Bux vs Union Of India"
+      },
+      {
+        "document_id": "sc-26aa2adfaf277f30",
+        "score": 0.03149801587301587,
+        "title": "Maula Bux vs Union Of India (Uoi)"
+      },
+      {
+        "document_id": "sc-20b8205f2493d30c",
+        "score": 0.030309988518943745,
+        "title": "Central Bank Of India vs Ravindra And Ors"
+      }
+    ]
+  },
+  {
+    "query_id": "Q02",
+    "question": "When loss from a broken supply contract can be calculated, what evidence must the party claiming compensation provide?",
+    "eligible_documents": 139,
+    "bm25": [
+      {
+        "document_id": "sc-7e4e483983b04ca5",
+        "title": "Maula Bux vs Union Of India",
+        "score": 34.33530757552551
+      },
+      {
+        "document_id": "sc-26aa2adfaf277f30",
+        "title": "Maula Bux vs Union Of India (Uoi)",
+        "score": 33.570551615717676
+      },
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 31.999359274746197
+      },
+      {
+        "document_id": "sc-796c056cd27c4167",
+        "title": "Fateh Chand vs Balkishan Das",
+        "score": 25.957619112693266
+      },
+      {
+        "document_id": "sc-20b8205f2493d30c",
+        "title": "Central Bank Of India vs Ravindra And Ors",
+        "score": 18.429308522531336
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 0.7044172914189423
+      },
+      {
+        "document_id": "sc-796c056cd27c4167",
+        "title": "Fateh Chand vs Balkishan Das",
+        "score": 0.6640197620041252
+      },
+      {
+        "document_id": "sc-26aa2adfaf277f30",
+        "title": "Maula Bux vs Union Of India (Uoi)",
+        "score": 0.647315229162477
+      },
+      {
+        "document_id": "sc-7e4e483983b04ca5",
+        "title": "Maula Bux vs Union Of India",
+        "score": 0.6426042533873328
+      },
+      {
+        "document_id": "sc-f779aac6b4d00d4a",
+        "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+        "score": 0.32209522162436866
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "score": 0.032266458495966696,
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+      },
+      {
+        "document_id": "sc-7e4e483983b04ca5",
+        "score": 0.032018442622950824,
+        "title": "Maula Bux vs Union Of India"
+      },
+      {
+        "document_id": "sc-26aa2adfaf277f30",
+        "score": 0.03200204813108039,
+        "title": "Maula Bux vs Union Of India (Uoi)"
+      },
+      {
+        "document_id": "sc-796c056cd27c4167",
+        "score": 0.031754032258064516,
+        "title": "Fateh Chand vs Balkishan Das"
+      },
+      {
+        "document_id": "sc-f779aac6b4d00d4a",
+        "score": 0.030309988518943745,
+        "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd"
+      }
+    ]
+  },
+  {
+    "query_id": "Q03",
+    "question": "Can agreed damages be recovered where it is difficult to prove exact loss and the amount is a genuine pre-estimate?",
+    "eligible_documents": 139,
+    "bm25": [
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 36.55706372784788
+      },
+      {
+        "document_id": "sc-26aa2adfaf277f30",
+        "title": "Maula Bux vs Union Of India (Uoi)",
+        "score": 27.914061786910647
+      },
+      {
+        "document_id": "sc-7e4e483983b04ca5",
+        "title": "Maula Bux vs Union Of India",
+        "score": 21.440566980736907
+      },
+      {
+        "document_id": "sc-796c056cd27c4167",
+        "title": "Fateh Chand vs Balkishan Das",
+        "score": 19.5561353893144
+      },
+      {
+        "document_id": "sc-20b8205f2493d30c",
+        "title": "Central Bank Of India vs Ravindra And Ors",
+        "score": 14.299877614032532
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 0.7544157865929741
+      },
+      {
+        "document_id": "sc-796c056cd27c4167",
+        "title": "Fateh Chand vs Balkishan Das",
+        "score": 0.6428931450547092
+      },
+      {
+        "document_id": "sc-26aa2adfaf277f30",
+        "title": "Maula Bux vs Union Of India (Uoi)",
+        "score": 0.48573949707224345
+      },
+      {
+        "document_id": "sc-7e4e483983b04ca5",
+        "title": "Maula Bux vs Union Of India",
+        "score": 0.48006553545744796
+      },
+      {
+        "document_id": "sc-d23901aaee6e01cd",
+        "title": "M/S. C.S. Company & Ors vs Kerala State Electricity Board",
+        "score": 0.28445816790192674
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "score": 0.03278688524590164,
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+      },
+      {
+        "document_id": "sc-26aa2adfaf277f30",
+        "score": 0.03200204813108039,
+        "title": "Maula Bux vs Union Of India (Uoi)"
+      },
+      {
+        "document_id": "sc-796c056cd27c4167",
+        "score": 0.031754032258064516,
+        "title": "Fateh Chand vs Balkishan Das"
+      },
+      {
+        "document_id": "sc-7e4e483983b04ca5",
+        "score": 0.03149801587301587,
+        "title": "Maula Bux vs Union Of India"
+      },
+      {
+        "document_id": "sc-f28f8bd84b889bdf",
+        "score": 0.029850746268656716,
+        "title": "State Of Uttar Pradesh & Anr vs Anand Swarup"
+      }
+    ]
+  },
+  {
+    "query_id": "Q04",
+    "question": "Does giving a no-dues certificate or accepting a final bill always prevent a contractor from raising a genuine further claim?",
+    "eligible_documents": 241,
+    "bm25": [
+      {
+        "document_id": "sc-efbf193a24e75f12",
+        "title": "R.L. Kalathia & Co vs State Of Gujarat",
+        "score": 34.776599960236
+      },
+      {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "score": 28.652274476660363
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 24.33926227822266
+      },
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 19.98438365944206
+      },
+      {
+        "document_id": "sc-8b9e5a05744ade23",
+        "title": "Mangoo Singh vs The Election Tribunal, Bareillyand ...",
+        "score": 17.770486614267554
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "sc-efbf193a24e75f12",
+        "title": "R.L. Kalathia & Co vs State Of Gujarat",
+        "score": 0.8622056451444016
+      },
+      {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "score": 0.743284170384674
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 0.7205904329695012
+      },
+      {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "score": 0.31608823282630716
+      },
+      {
+        "document_id": "sc-80c1d776f0a6abcd",
+        "title": "State Of Kerala And Anr. Etc. Etc. vs M/S Rds Project Limited And Ors. Etc. ...",
+        "score": 0.30435435128001487
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "sc-efbf193a24e75f12",
+        "score": 0.03278688524590164,
+        "title": "R.L. Kalathia & Co vs State Of Gujarat"
+      },
+      {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "score": 0.03225806451612903,
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "score": 0.031746031746031744,
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+      },
+      {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "score": 0.030117753623188408,
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd."
+      },
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "score": 0.028782894736842105,
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+      }
+    ]
+  },
+  {
+    "query_id": "Q05",
+    "question": "When does a dispute arise for arbitration after a payment claim, and is mere failure to pay enough?",
+    "eligible_documents": 139,
+    "bm25": [
+      {
+        "document_id": "sc-4c4284c9c3e39208",
+        "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+        "score": 22.060186346355795
+      },
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 20.22659124178442
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 19.75669774934835
+      },
+      {
+        "document_id": "sc-71a194b827fe7b96",
+        "title": "Bombay Stock Exchange vs Jaya I. Shah & Another",
+        "score": 18.485593320196582
+      },
+      {
+        "document_id": "sc-f779aac6b4d00d4a",
+        "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+        "score": 17.96355641464864
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "sc-4c4284c9c3e39208",
+        "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+        "score": 0.7481323123411543
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 0.5188933419021571
+      },
+      {
+        "document_id": "sc-8dc1834aef48911f",
+        "title": "Gujarat Electricity Board vs Ahmedabad Electricity Co. Ltd. & Ors",
+        "score": 0.49059275148567233
+      },
+      {
+        "document_id": "sc-cda23a965265eca6",
+        "title": "K.K. Modi vs K.N. Modi & Ors",
+        "score": 0.4347770439647617
+      },
+      {
+        "document_id": "sc-71a194b827fe7b96",
+        "title": "Bombay Stock Exchange vs Jaya I. Shah & Another",
+        "score": 0.4336614723519893
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "sc-4c4284c9c3e39208",
+        "score": 0.03278688524590164,
+        "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority"
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "score": 0.03200204813108039,
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+      },
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "score": 0.03128054740957967,
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+      },
+      {
+        "document_id": "sc-71a194b827fe7b96",
+        "score": 0.031009615384615385,
+        "title": "Bombay Stock Exchange vs Jaya I. Shah & Another"
+      },
+      {
+        "document_id": "sc-8dc1834aef48911f",
+        "score": 0.030798389007344232,
+        "title": "Gujarat Electricity Board vs Ahmedabad Electricity Co. Ltd. & Ors"
+      }
+    ]
+  },
+  {
+    "query_id": "Q06",
+    "question": "How does the judgment discuss refusing arbitration referral where the claims are ex facie time-barred?",
+    "eligible_documents": 241,
+    "bm25": [
+      {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "score": 33.1741107337832
+      },
+      {
+        "document_id": "sc-b054af6aaabcea54",
+        "title": "Pushpendra Kumar Sinha vs The State Of Jharkhand",
+        "score": 23.253708388920455
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 17.88008848332428
+      },
+      {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "score": 17.707434674247967
+      },
+      {
+        "document_id": "sc-f779aac6b4d00d4a",
+        "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+        "score": 17.37207615683027
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "score": 0.7629275904887582
+      },
+      {
+        "document_id": "sc-4c4284c9c3e39208",
+        "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+        "score": 0.5333105235990218
+      },
+      {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "score": 0.5320663594606874
+      },
+      {
+        "document_id": "sc-2a0201a6338e4e2f",
+        "title": "M/S Deep Industries Ltd. vs Oil And Natural Gas Corporation Ltd.",
+        "score": 0.5095680611772038
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 0.43506091320968415
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "score": 0.03278688524590164,
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd."
+      },
+      {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "score": 0.03149801587301587,
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "score": 0.03125763125763126,
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+      },
+      {
+        "document_id": "sc-b054af6aaabcea54",
+        "score": 0.0304147465437788,
+        "title": "Pushpendra Kumar Sinha vs The State Of Jharkhand"
+      },
+      {
+        "document_id": "sc-4c4284c9c3e39208",
+        "score": 0.030017921146953404,
+        "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority"
+      }
+    ]
+  },
+  {
+    "query_id": "Q07",
+    "question": "Does impossibility under Section 56 mean only physical or literal impossibility?",
+    "eligible_documents": 139,
+    "bm25": [
+      {
+        "document_id": "sc-8fcec41b4f558d04",
+        "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+        "score": 31.061682540693162
+      },
+      {
+        "document_id": "sc-03d72be4fab2889e",
+        "title": "Anz Grindlays Bank Limited & Ors., Etc vs Directorate Of Enforcement & Ors., Etc",
+        "score": 21.88451644213203
+      },
+      {
+        "document_id": "sc-e81b93f8b137786f",
+        "title": "Joint Council Of Bus Syndicate And Ors. vs Union Of India (Uoi) And Ors. And ...",
+        "score": 15.990632986960952
+      },
+      {
+        "document_id": "sc-0db03f48d24ec189",
+        "title": "Rural Litigation And Entitlement ... vs State Of U.P. And Others",
+        "score": 10.62468846327469
+      },
+      {
+        "document_id": "sc-af6eccb2791bee1c",
+        "title": "State Of Rajasthan & Anr vs Shamsher Singh",
+        "score": 8.598237789207154
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "sc-8fcec41b4f558d04",
+        "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another",
+        "score": 0.7138010762091654
+      },
+      {
+        "document_id": "sc-03d72be4fab2889e",
+        "title": "Anz Grindlays Bank Limited & Ors., Etc vs Directorate Of Enforcement & Ors., Etc",
+        "score": 0.5602314332098102
+      },
+      {
+        "document_id": "sc-e81b93f8b137786f",
+        "title": "Joint Council Of Bus Syndicate And Ors. vs Union Of India (Uoi) And Ors. And ...",
+        "score": 0.4326680709640002
+      },
+      {
+        "document_id": "sc-46177ea269acd6e5",
+        "title": "R. Rajagopal Reddy And Ors. (Deceased By ... vs Padmini Chandrasekharan (Deceased By ...",
+        "score": 0.3874445739213529
+      },
+      {
+        "document_id": "sc-053834f2b5372087",
+        "title": "Ram Saran Lall And Others vs Mst. Domini Kuer And Others",
+        "score": 0.32823492915461305
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "sc-8fcec41b4f558d04",
+        "score": 0.03278688524590164,
+        "title": "Satyabrata Ghose vs Mugneeram Bangur & Co., And Another"
+      },
+      {
+        "document_id": "sc-03d72be4fab2889e",
+        "score": 0.03225806451612903,
+        "title": "Anz Grindlays Bank Limited & Ors., Etc vs Directorate Of Enforcement & Ors., Etc"
+      },
+      {
+        "document_id": "sc-e81b93f8b137786f",
+        "score": 0.031746031746031744,
+        "title": "Joint Council Of Bus Syndicate And Ors. vs Union Of India (Uoi) And Ors. And ..."
+      },
+      {
+        "document_id": "sc-b0fe09ec105e2af7",
+        "score": 0.03007688828584351,
+        "title": "Collector Of Central Excise, Hyderabad vs Fenoplast (P) Ltd.(1)"
+      },
+      {
+        "document_id": "sc-eca0bff456758075",
+        "score": 0.028404512489927477,
+        "title": "Sri Ram Ram Narain Medhi vs The State Of Bombay(And Connected ..."
+      }
+    ]
+  },
+  {
+    "query_id": "Q08",
+    "question": "What features distinguish an arbitration agreement from a different form of expert decision?",
+    "eligible_documents": 139,
+    "bm25": [
+      {
+        "document_id": "sc-cda23a965265eca6",
+        "title": "K.K. Modi vs K.N. Modi & Ors",
+        "score": 20.913835553416707
+      },
+      {
+        "document_id": "sc-6bad088d09bc41c0",
+        "title": "M.P. Oil Extraction And Anr. Etc vs State Of Madhya Pradesh And Ors",
+        "score": 15.76298275954078
+      },
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 13.960762805169473
+      },
+      {
+        "document_id": "sc-f779aac6b4d00d4a",
+        "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+        "score": 13.33700158453097
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 11.946545741994042
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "sc-cda23a965265eca6",
+        "title": "K.K. Modi vs K.N. Modi & Ors",
+        "score": 0.5828896182002512
+      },
+      {
+        "document_id": "sc-4c4284c9c3e39208",
+        "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority",
+        "score": 0.5368112375401543
+      },
+      {
+        "document_id": "sc-8dc1834aef48911f",
+        "title": "Gujarat Electricity Board vs Ahmedabad Electricity Co. Ltd. & Ors",
+        "score": 0.49159105227880395
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 0.4621868574774013
+      },
+      {
+        "document_id": "sc-f779aac6b4d00d4a",
+        "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd",
+        "score": 0.4218499586022714
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "sc-cda23a965265eca6",
+        "score": 0.03278688524590164,
+        "title": "K.K. Modi vs K.N. Modi & Ors"
+      },
+      {
+        "document_id": "sc-4c4284c9c3e39208",
+        "score": 0.03128054740957967,
+        "title": "Major (Retd.) Inder Singh Rekhi vs Delhi Development Authority"
+      },
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "score": 0.031024531024531024,
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd"
+      },
+      {
+        "document_id": "sc-f779aac6b4d00d4a",
+        "score": 0.031009615384615385,
+        "title": "Khardah Company Ltd vs Raymon & Co. (India) Private, Ltd"
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "score": 0.031009615384615385,
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+      }
+    ]
+  },
+  {
+    "query_id": "Q09",
+    "question": "In the supplied Indian Contract Act extract, what compensation does Section 74 describe when a contract names a penalty or a sum payable on breach?",
+    "eligible_documents": 3,
+    "bm25": [
+      {
+        "document_id": "statute-contract-extract",
+        "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+        "score": 33.99322904042405
+      },
+      {
+        "document_id": "statute-arbitration-extract",
+        "title": "Arbitration and Conciliation Act, 1996 - supplied pages 9-10",
+        "score": 9.328335382055911
+      },
+      {
+        "document_id": "statute-limitation-extract",
+        "title": "Limitation Act, 1963 - supplied page 10",
+        "score": 3.480661293777339
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "statute-contract-extract",
+        "title": "Indian Contract Act, 1872 - supplied pages 29-32",
+        "score": 0.6169870795906207
+      },
+      {
+        "document_id": "statute-arbitration-extract",
+        "title": "Arbitration and Conciliation Act, 1996 - supplied pages 9-10",
+        "score": 0.1521849616501463
+      },
+      {
+        "document_id": "statute-limitation-extract",
+        "title": "Limitation Act, 1963 - supplied page 10",
+        "score": 0.06299915906033775
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "statute-contract-extract",
+        "score": 0.03278688524590164,
+        "title": "Indian Contract Act, 1872 - supplied pages 29-32"
+      },
+      {
+        "document_id": "statute-arbitration-extract",
+        "score": 0.03225806451612903,
+        "title": "Arbitration and Conciliation Act, 1996 - supplied pages 9-10"
+      },
+      {
+        "document_id": "statute-limitation-extract",
+        "score": 0.031746031746031744,
+        "title": "Limitation Act, 1963 - supplied page 10"
+      }
+    ]
+  },
+  {
+    "query_id": "Q10",
+    "question": "From the uploaded petition, find relevant law about a disputed full-and-final settlement, including material supporting and limiting further claims.",
+    "eligible_documents": 241,
+    "bm25": [
+      {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "score": 114.48228451317455
+      },
+      {
+        "document_id": "sc-d3ea0c802db5c7b7",
+        "title": "Deepak Gaba vs State Of Uttar Pradesh",
+        "score": 101.01570427673468
+      },
+      {
+        "document_id": "sc-71a194b827fe7b96",
+        "title": "Bombay Stock Exchange vs Jaya I. Shah & Another",
+        "score": 100.19562795716976
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 99.64192341394143
+      },
+      {
+        "document_id": "sc-2438a5933b0f5db1",
+        "title": "Oil & Natural Gas Corporation Ltd vs Saw Pipes Ltd",
+        "score": 95.13227663589929
+      }
+    ],
+    "dense": [
+      {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+        "score": 0.638646241803801
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+        "score": 0.5915369521400433
+      },
+      {
+        "document_id": "sc-71a194b827fe7b96",
+        "title": "Bombay Stock Exchange vs Jaya I. Shah & Another",
+        "score": 0.5524481080869177
+      },
+      {
+        "document_id": "sc-efbf193a24e75f12",
+        "title": "R.L. Kalathia & Co vs State Of Gujarat",
+        "score": 0.5402334306137695
+      },
+      {
+        "document_id": "sc-abaf0e20b5b849c1",
+        "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+        "score": 0.5013959301462972
+      }
+    ],
+    "hybrid": [
+      {
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "score": 0.03278688524590164,
+        "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"
+      },
+      {
+        "document_id": "sc-d49d61fc4803b680",
+        "score": 0.031754032258064516,
+        "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ..."
+      },
+      {
+        "document_id": "sc-71a194b827fe7b96",
+        "score": 0.031746031746031744,
+        "title": "Bombay Stock Exchange vs Jaya I. Shah & Another"
+      },
+      {
+        "document_id": "sc-d3ea0c802db5c7b7",
+        "score": 0.030834914611005692,
+        "title": "Deepak Gaba vs State Of Uttar Pradesh"
+      },
+      {
+        "document_id": "sc-efbf193a24e75f12",
+        "score": 0.03055037313432836,
+        "title": "R.L. Kalathia & Co vs State Of Gujarat"
+      }
+    ]
+  }
+]

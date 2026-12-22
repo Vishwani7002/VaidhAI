@@ -1,0 +1,30 @@
+TASK 1 - OCR EVALUATION RESULTS
+
+Evaluation dataset:
+Two controlled synthetic OCR pages (English and Hindi).
+
+Method:
+Character Error Rate (CER), calculated using Levenshtein edit distance.
+
+Results:
+
+English:
+Exact CER: 1.25%
+Whitespace-normalised CER: 0.00%
+
+Hindi:
+Exact CER: 1.95%
+Whitespace-normalised CER: 0.65%
+
+Overall:
+Documents evaluated: 2
+Exact CER: 1.59%
+Whitespace-normalised CER: 0.32%
+
+Normalisation:
+Whitespace differences (spaces, tabs and line breaks) were
+normalised. Punctuation, numbers and words were preserved.
+
+Limitation:
+Evaluation was performed on two controlled synthetic OCR pages.
+These results do not represent OCR accuracy across all PDFs.

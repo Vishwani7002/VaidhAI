@@ -1,0 +1,57 @@
+2026-12-21 16:30:59,275 ERROR Scenario execution failed
+Traceback (most recent call last):
+  File "/home/vishwani/Vaidh_Project/vaidh_app/src/scenario_manager.py", line 176, in run_scenarios
+    results["duplicate"] = check_duplicate_pdfs()
+                           ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vishwani/Vaidh_Project/vaidh_app/src/scenario_manager.py", line 139, in check_duplicate_pdfs
+    raise ScenarioError("Duplicate PDF or original PDF is missing")
+ScenarioError: Duplicate PDF or original PDF is missing
+2026-12-21 16:32:06,297 ERROR Scenario failure: preferred model unavailable
+Traceback (most recent call last):
+  File "/home/vishwani/Vaidh_Project/vaidh_app/src/scenario_manager.py", line 162, in simulate_failure
+    raise RuntimeError("Simulated preferred model unavailable")
+RuntimeError: Simulated preferred model unavailable
+2026-12-21 18:14:19,234 INFO Cached result for matter-a: test_result
+2026-12-21 18:14:19,234 INFO Cached result for matter-b: test_result
+2026-12-21 18:16:29,033 INFO Cached result for matter-a: document:matter-a-petition:v1
+2026-12-21 18:16:29,036 INFO Cached result for matter-a: meeting:matter-a-meeting
+2026-12-21 18:16:53,352 INFO Cached result for matter-b: document:matter-b-note:v1
+2026-12-21 18:17:02,792 INFO Cached result for matter-b: document:matter-b-response:v1
+2026-12-21 18:17:16,571 INFO Cached result for matter-a: document:matter-a-response:v1
+2026-12-21 18:17:32,020 INFO Cleared cache for matter-a
+2026-12-21 18:17:32,035 INFO Cached result for matter-a: document:matter-a-petition:v1
+2026-12-21 18:17:32,039 INFO Cached result for matter-a: meeting:matter-a-meeting
+2026-12-21 18:19:16,107 INFO Cached result for matter-a: meeting-minutes:matter-a-meeting
+2026-12-21 18:20:49,176 INFO Cached result for matter-a: document:matter-a-petition:v1
+2026-12-21 18:20:49,179 INFO Cached result for matter-a: meeting:matter-a-meeting
+2026-12-21 18:21:16,618 INFO Cached result for matter-a: meeting-minutes:matter-a-meeting
+2026-12-21 18:21:32,239 INFO Cached result for matter-b: document:matter-b-note:v1
+2026-12-21 18:22:58,867 ERROR Scenario failure: preferred model unavailable
+Traceback (most recent call last):
+  File "/home/vishwani/Vaidh_Project/vaidh_app/src/scenario_manager.py", line 162, in simulate_failure
+    raise RuntimeError("Simulated preferred model unavailable")
+RuntimeError: Simulated preferred model unavailable
+2026-12-21 18:25:49,160 ERROR Scenario failure: preferred model unavailable
+Traceback (most recent call last):
+  File "/home/vishwani/Vaidh_Project/vaidh_app/src/scenario_manager.py", line 162, in simulate_failure
+    raise RuntimeError("Simulated preferred model unavailable")
+RuntimeError: Simulated preferred model unavailable
+2026-12-21 18:25:49,161 INFO Cleared cache for matter-a
+2026-12-21 18:25:49,161 INFO Cleared cache for matter-b
+2026-12-21 18:25:49,161 INFO Cached result for matter-a: privacy-test
+2026-12-21 18:25:49,161 INFO Cached result for matter-b: privacy-test
+2026-12-21 18:25:49,161 INFO Cleared cache for matter-a
+2026-12-21 18:25:49,162 INFO Cached result for matter-a: meeting-minutes:matter-a-meeting
+2026-12-21 18:40:38,336 INFO Cached result for matter-a: document:matter-a-petition:v1
+2026-12-21 18:40:38,340 INFO Cached result for matter-a: meeting:matter-a-meeting
+2026-12-21 18:41:34,708 INFO Cached result for matter-a: meeting-minutes:matter-a-meeting
+2026-12-21 18:41:40,382 INFO Cached result for matter-b: document:matter-b-note:v1
+2026-12-21 19:14:52,446 INFO Cached result for matter-a: document:matter-a-petition:v1
+2026-12-21 19:14:52,450 INFO Cached result for matter-a: meeting:matter-a-meeting
+2026-12-22 11:50:41,537 INFO Cached result for matter-a: document:matter-a-petition:v1
+2026-12-22 11:50:41,540 INFO Cached result for matter-a: meeting:matter-a-meeting
+2026-12-22 12:04:21,785 INFO Cached result for matter-a: document:matter-a-petition:v1
+2026-12-22 12:04:21,789 INFO Cached result for matter-a: meeting:matter-a-meeting
+2026-12-22 12:06:56,508 INFO Cached result for matter-b: document:matter-b-note:v1
+2026-12-22 12:19:35,678 INFO Cached result for matter-a: document:matter-a-petition:v1
+2026-12-22 12:19:35,681 INFO Cached result for matter-a: meeting:matter-a-meeting

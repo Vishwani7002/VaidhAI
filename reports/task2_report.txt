@@ -1,0 +1,79 @@
+TASK 2 - HYBRID LEGAL DOCUMENT RETRIEVAL
+========================================
+
+1. DATASET
+-----------
+Total documents: 244
+Total words: approximately 1,000,000
+Total characters: 5,893,487
+Languages: English
+Evaluation questions: 10
+Known positive reference passages: 11
+
+2. RETRIEVAL METHODS
+--------------------
+A. Sparse Retrieval:
+BM25 ranking with term frequency and inverse document frequency.
+
+B. Dense Retrieval:
+TF-IDF document vectors transformed using
+Truncated Singular Value Decomposition (SVD).
+Latent semantic vectors: 100 dimensions.
+
+C. Hybrid Retrieval:
+Reciprocal Rank Fusion (RRF) combines BM25 and
+dense retrieval rankings.
+
+3. EVALUATION
+-------------
+Method             Recall@5       MRR@5
+BM25               0.9500         0.9500
+Dense (LSA)        1.0000         0.8750
+Hybrid (RRF)       1.0000         0.9000
+
+All 11 known positive reference documents were
+found in the hybrid top-five results.
+
+Query-wise verification:
+Q01-Q09: 1/1 relevant documents found per query.
+Q10:     2/2 relevant documents found.
+
+4. EVIDENCE GRAPH
+-----------------
+Three queries were used:
+Q01, Q04 and Q10.
+
+Total graph nodes: 22
+Total graph edges: 20
+
+Evidence relationships include:
+- Query to relevant passage
+- Passage to judgment
+- Judgment to case family
+- Judgment to reported citation
+
+Output files:
+reports/evidence_graph.json
+reports/evidence_graph.mmd
+reports/evidence_graph.dot
+
+5. OUTPUT FILES
+---------------
+reports/retrieval_results.json
+reports/retrieval_evaluation.txt
+reports/evidence_graph.json
+reports/evidence_graph.mmd
+reports/evidence_graph.dot
+
+6. LIMITATIONS
+--------------
+- Dense retrieval uses LSA-based vectors, not a pretrained
+  neural sentence-embedding model.
+- Reference labels are known positive anchors and are
+  not exhaustive relevance judgments.
+- Evaluation covers 10 supplied questions only.
+- Retrieval relevance does not certify the current legal
+  validity of historical judgments.
+- Matter A petition text is used as a search input;
+  confidential Matter B material is not used.
+

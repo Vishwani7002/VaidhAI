@@ -1,0 +1,29 @@
+TASK 4 - MEETING ROLE CLASSIFICATION
+
+Training meetings: 80
+Training spans: 3893
+Development meetings: 10
+Development spans: 316
+Number of labels: 12
+Accuracy: 0.5570
+Macro-F1: 0.5434
+
+Per-class classification report:
+                      precision    recall  f1-score   support
+
+         ACTION_ITEM       0.65      0.70      0.67        44
+            DEADLINE       0.92      0.92      0.92        24
+            DECISION       0.62      0.37      0.46        35
+     DOCUMENT_STATUS       0.29      0.12      0.17        16
+                FACT       0.50      0.12      0.20        33
+LEGAL_INTERPRETATION       0.71      0.59      0.65        17
+     LEGAL_REFERENCE       0.54      0.82      0.65        17
+       OPEN_QUESTION       0.58      0.40      0.47        35
+               OTHER       0.20      0.48      0.28        21
+      RECOMMENDATION       0.59      0.64      0.61        36
+                RISK       0.55      0.76      0.64        21
+     SCHEDULED_EVENT       0.65      1.00      0.79        17
+
+            accuracy                           0.56       316
+           macro avg       0.57      0.58      0.54       316
+        weighted avg       0.58      0.56      0.54       316

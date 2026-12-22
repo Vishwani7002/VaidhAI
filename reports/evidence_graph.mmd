@@ -1,0 +1,43 @@
+flowchart TD
+    query_Q01["Q01 - Search question"]
+    passage_Q01_1["Q01 relevant passage 1"]
+    document_sc-796c056cd27c4167["Fateh Chand vs Balkishan Das"]
+    family_family-48d44e95f30ff85b["Case family: family-48d44e95f30ff85b"]
+    citation_sc-796c056cd27c4167_1["1963 AIR 1405"]
+    citation_sc-796c056cd27c4167_2["1964 SCR (1) 515"]
+    citation_sc-796c056cd27c4167_3["AIR 1963 SUPREME COURT 1405"]
+    query_Q04["Q04 - Search question"]
+    passage_Q04_1["Q04 relevant passage 1"]
+    document_sc-efbf193a24e75f12["R.L. Kalathia & Co vs State Of Gujarat"]
+    family_family-b8beb9d864ac80cb["Case family: family-b8beb9d864ac80cb"]
+    citation_sc-efbf193a24e75f12_1["AIR 2011 SUPREME COURT 754"]
+    citation_sc-efbf193a24e75f12_2["2011 AIR SCW 703"]
+    citation_sc-efbf193a24e75f12_3["2011 (3) AIR JHAR R 241"]
+    query_Q10["Q10 - Search question"]
+    passage_Q10_1["Q10 relevant passage 1"]
+    document_sc-ab2a746e4d3deaf9["National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd"]
+    family_family-43b8968773581a1b["Case family: family-43b8968773581a1b"]
+    citation_sc-ab2a746e4d3deaf9_1["AIR 2009 SUPREME COURT 170"]
+    citation_sc-ab2a746e4d3deaf9_2["2008 AIR SCW 7084"]
+    citation_sc-ab2a746e4d3deaf9_3["2009 (1) AIR BOM R 104"]
+    passage_Q10_2["Q10 relevant passage 2"]
+    query_Q01 -->|has_relevant_evidence| passage_Q01_1
+    passage_Q01_1 -->|found_in| document_sc-796c056cd27c4167
+    document_sc-796c056cd27c4167 -->|belongs_to_case_family| family_family-48d44e95f30ff85b
+    document_sc-796c056cd27c4167 -->|has_reported_citation| citation_sc-796c056cd27c4167_1
+    document_sc-796c056cd27c4167 -->|has_reported_citation| citation_sc-796c056cd27c4167_2
+    document_sc-796c056cd27c4167 -->|has_reported_citation| citation_sc-796c056cd27c4167_3
+    query_Q04 -->|has_relevant_evidence| passage_Q04_1
+    passage_Q04_1 -->|found_in| document_sc-efbf193a24e75f12
+    document_sc-efbf193a24e75f12 -->|belongs_to_case_family| family_family-b8beb9d864ac80cb
+    document_sc-efbf193a24e75f12 -->|has_reported_citation| citation_sc-efbf193a24e75f12_1
+    document_sc-efbf193a24e75f12 -->|has_reported_citation| citation_sc-efbf193a24e75f12_2
+    document_sc-efbf193a24e75f12 -->|has_reported_citation| citation_sc-efbf193a24e75f12_3
+    query_Q10 -->|has_relevant_evidence| passage_Q10_1
+    passage_Q10_1 -->|found_in| document_sc-ab2a746e4d3deaf9
+    document_sc-ab2a746e4d3deaf9 -->|belongs_to_case_family| family_family-43b8968773581a1b
+    document_sc-ab2a746e4d3deaf9 -->|has_reported_citation| citation_sc-ab2a746e4d3deaf9_1
+    document_sc-ab2a746e4d3deaf9 -->|has_reported_citation| citation_sc-ab2a746e4d3deaf9_2
+    document_sc-ab2a746e4d3deaf9 -->|has_reported_citation| citation_sc-ab2a746e4d3deaf9_3
+    query_Q10 -->|has_relevant_evidence| passage_Q10_2
+    passage_Q10_2 -->|found_in| document_sc-efbf193a24e75f12

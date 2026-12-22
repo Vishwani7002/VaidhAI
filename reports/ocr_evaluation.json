@@ -1,0 +1,37 @@
+{
+    "evaluation": "Character Error Rate (CER)",
+    "normalization": "Exact comparison and whitespace normalization. Whitespace normalization collapses consecutive whitespace into one space and strips leading/trailing whitespace. Punctuation, numbers and negation are preserved.",
+    "number_of_documents_evaluated": 2,
+    "documents": [
+        {
+            "document_id": "controlled-ocr-en",
+            "file": "controlled_ocr_en_scan.pdf",
+            "language": "en",
+            "page": 1,
+            "extraction_method": "OCR",
+            "reference_characters": 319,
+            "exact_edit_errors": 4,
+            "exact_cer": 0.012539,
+            "whitespace_normalized_reference_characters": 318,
+            "whitespace_normalized_edit_errors": 0,
+            "whitespace_normalized_cer": 0.0
+        },
+        {
+            "document_id": "controlled-ocr-hi",
+            "file": "controlled_ocr_hi_scan.pdf",
+            "language": "hi",
+            "page": 1,
+            "extraction_method": "OCR",
+            "reference_characters": 308,
+            "exact_edit_errors": 6,
+            "exact_cer": 0.019481,
+            "whitespace_normalized_reference_characters": 307,
+            "whitespace_normalized_edit_errors": 2,
+            "whitespace_normalized_cer": 0.006515
+        }
+    ],
+    "overall": {
+        "exact_cer": 0.015949,
+        "whitespace_normalized_cer": 0.0032
+    }
+}

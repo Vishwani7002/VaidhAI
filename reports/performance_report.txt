@@ -1,0 +1,73 @@
+TASK 5 - PERFORMANCE BENCHMARK
+=============================================
+
+Corpus documents: 244
+Evaluation queries: 10
+Repetitions: 3
+Query-result cache used: No
+
+Hardware:
+{
+  "processor": "13th Gen Intel(R) Core(TM) i5-1334U",
+  "system_ram_mb": 7067.4,
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4"
+}
+
+Dense index build time: 2.716 seconds
+TF-IDF features: 45985
+SVD dimensions: 100
+
+BASELINE
+BM25 index build: 0.176 seconds
+Average query time: 42.961 ms
+Median query time: 40.853 ms
+Recall@5: 1.0000
+MRR@5: 0.9000
+
+OPTIMIZED
+BM25 index build: 0.198 seconds
+Average query time: 13.104 ms
+Median query time: 12.314 ms
+Recall@5: 1.0000
+MRR@5: 0.9000
+
+OPTIMIZATION CHECK
+Rankings identical: True
+Query latency speedup: 3.278x
+Current RSS: 280.1015625 MB
+Peak process RAM: 361.83 MB
+
+Optimization: precomputed BM25 document term frequencies.
+The optimization trades additional index memory for reduced
+repeated frequency-counting work during query execution.
+
+Limitations:
+- Results describe this machine and this corpus size.
+- Only three repetitions were used.
+- Peak RAM is process-wide, not a per-component measurement.
+- The benchmark does not establish performance at larger scale.
+
+
+SEPARATE INDEX MEMORY MEASUREMENTS
+----------------------------------
+Measured in separate Python processes using /usr/bin/time -v.
+
+Baseline:
+BM25 index build: 0.1852 seconds
+Peak process RAM: 196524 KB (191.9 MB)
+
+Optimized:
+BM25 index build: 0.2166 seconds
+Peak process RAM: 200424 KB (195.7 MB)
+
+Memory trade-off:
+The optimized configuration used approximately 3.8 MB
+more peak process RAM than the baseline.
+
+These are whole-process peak RAM measurements, not
+isolated measurements of the BM25 index alone.
+
+Corpus size:
+Documents: 244
+Total words: 1,000,000

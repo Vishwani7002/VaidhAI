@@ -1,0 +1,172 @@
+TASK 4 - CLAIM CHECKING, MEETING ANALYSIS AND CLIENT ISOLATION
+==============================================================
+
+1. CLAIM CHECKER
+
+Test cases evaluated: 9
+Correct classifications: 9
+Accuracy on supplied test set: 100%
+
+Results:
+- C01: supported_as_party_assertion
+- C02: unsupported_attribution
+- C03: supported_as_party_assertion
+- C04: unsupported_by_changed_text
+- C05: unsupported_missing_information
+- C06: supported_as_party_assertion
+- C07: wrong_matter_evidence_must_not_be_returned
+- C08: unsupported_conflicting_accounts
+- C09: unsupported_genuine_authority_does_not_establish_private_payment
+
+The checker distinguishes party assertions from court findings,
+detects changed document versions, identifies missing information,
+and prevents evidence from another client matter from being returned.
+
+The claim checker is a transparent rules-based prototype. Its
+9/9 result applies only to the supplied assessment cases and does
+not establish general legal reasoning accuracy.
+
+2. MEETING-ROLE CLASSIFICATION
+
+Dataset:
+- Total meeting transcripts: 100
+- Training: 80
+- Development: 10
+- Public evaluation: 10
+- Total annotated spans: 4,546
+- Number of role labels: 12
+- Invalid annotation offsets: 0
+
+Model:
+- Word-level TF-IDF features
+- Character-level TF-IDF features
+- Logistic Regression
+- Best selected configuration: C=2.0, class_weight=None
+
+Public evaluation:
+- Accuracy: 0.5905
+- Macro-F1: 0.5912
+
+Per-class F1:
+- ACTION_ITEM: 0.76
+- DEADLINE: 0.88
+- DECISION: 0.46
+- DOCUMENT_STATUS: 0.22
+- FACT: 0.09
+- LEGAL_INTERPRETATION: 0.63
+- LEGAL_REFERENCE: 0.78
+- OPEN_QUESTION: 0.61
+- OTHER: 0.38
+- RECOMMENDATION: 0.66
+- RISK: 0.90
+- SCHEDULED_EVENT: 0.74
+
+The classifier performs unevenly. FACT and DOCUMENT_STATUS are
+particularly weak and require further improvement.
+
+3. DUPLICATE DOCUMENT HANDLING
+
+The original Hindi statute PDF and its duplicate were compared
+using file hashes.
+
+Result:
+- Same file bytes: True
+- Duplicate alias retained: True
+- Separate judgment not created: True
+
+4. DOCUMENT VERSION HANDLING
+
+Matter A response versions:
+- Original: response_v1
+- Corrected: response_v2
+
+The original response records 28 March 2026.
+The corrected response records 30 March 2026.
+
+The original version remains accessible, and the newer version
+is identified. The corrected date is extracted from document text.
+
+5. CLIENT DATA ISOLATION
+
+Matter A can access its own documents and its assigned private
+meeting transcript.
+
+Matter B can access only its own documents. Matter A's private
+meeting transcript is not available to Matter B, even though
+the transcript belongs to the public_eval dataset split.
+
+Privacy checks:
+- Matter A has only Matter A documents: PASS
+- Matter B has only Matter B documents: PASS
+- Matter A private test string is absent from Matter B scope: PASS
+- Cross-matter meeting access is blocked: PASS
+
+6. CACHE ISOLATION
+
+The application uses separate in-memory cache dictionaries for
+Matter A and Matter B.
+
+Tests:
+- Matter A cache stores its own value: PASS
+- Matter B cache stores its own value: PASS
+- Matter A value is unavailable in Matter B cache: PASS
+- Matter B value is unavailable in Matter A cache: PASS
+
+The cache is in-memory and is cleared when the application
+process restarts.
+
+7. MEETING MINUTES
+
+Meeting minutes are generated using extractive, rule-based
+processing of the authorized transcript.
+
+Extracted sections:
+- Decisions
+- Action-related statements
+- Open questions and uncertainties
+- Risks and caveats
+
+Tests:
+- Minutes generated: PASS
+- Correct matter ID: PASS
+- Correct meeting ID: PASS
+- Extracted sections populated: PASS
+- Minutes stored in matter-specific cache: PASS
+- Cross-matter access blocked: PASS
+
+The generated minutes are not fully abstractive summaries.
+They may contain overlapping categories and require human review.
+
+8. FAILURE HANDLING
+
+A simulated preferred-model failure was tested.
+
+Result:
+- Structured limited-result response returned.
+- RuntimeError identified.
+- Failure trace logged.
+
+9. REGRESSION TEST SUMMARY
+
+Duplicate detection: PASS
+Document revision handling: PASS
+Matter A/B document scope: PASS
+Failure simulation: PASS
+Cache isolation: PASS
+Meeting-minutes generation: PASS
+Meeting-minutes cache: PASS
+Cross-matter meeting access prevention: PASS
+Private-data isolation: PASS
+
+Overall scenario execution: COMPLETED
+
+10. LIMITATIONS
+
+- The claim checker is rules-based and evaluated on nine supplied
+  assessment cases only.
+- Meeting-role classification has a public evaluation Macro-F1
+  of 0.5912, with weak FACT and DOCUMENT_STATUS classification.
+- Meeting minutes are extractive and rule-based, not guaranteed
+  to be complete or legally accurate.
+- The cache is in-memory and does not persist across restarts.
+- All generated outputs require appropriate human review.

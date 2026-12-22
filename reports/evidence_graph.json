@@ -1,0 +1,245 @@
+{
+  "description": "Evidence graph for Q01, Q04 and Q10. Edges represent retrieved evidence and supplied metadata.",
+  "nodes": [
+    {
+      "id": "query_Q01",
+      "type": "query",
+      "label": "Q01 - Search question"
+    },
+    {
+      "id": "passage_Q01_1",
+      "type": "passage",
+      "label": "Q01 relevant passage 1",
+      "exact_text": "the measure of damages in two classes of cases (i) where the contract names a sum to be paid in case of breach and ii) where the contract contains any other stipulation by way of penalty. We are in the present case not concerned to decide whether a covenant of forfeiture of deposit for due performance of a contract falls within the first class. The measure of damages in the case of breach of a stipulation by way of penalty is by s. 74 reasonable compensation not exceeding the penalty stipulated for. In assessing damages the Court has, subject to the limit of the penalty stipulated, jurisdiction to award such compensation as it deems reasonable having regard to all the circumstances of tile case. ",
+      "offset_start": 23136,
+      "offset_end": 23841,
+      "offset_unit": "Unicode codepoints, zero-based, end-exclusive"
+    },
+    {
+      "id": "document_sc-796c056cd27c4167",
+      "type": "judgment",
+      "label": "Fateh Chand vs Balkishan Das",
+      "document_id": "sc-796c056cd27c4167",
+      "court": "Supreme Court of India",
+      "decision_date": "1963-01-15",
+      "document_type": "judgment"
+    },
+    {
+      "id": "family_family-48d44e95f30ff85b",
+      "type": "case_family",
+      "label": "Case family: family-48d44e95f30ff85b"
+    },
+    {
+      "id": "citation_sc-796c056cd27c4167_1",
+      "type": "reported_citation",
+      "label": "1963 AIR 1405"
+    },
+    {
+      "id": "citation_sc-796c056cd27c4167_2",
+      "type": "reported_citation",
+      "label": "1964 SCR (1) 515"
+    },
+    {
+      "id": "citation_sc-796c056cd27c4167_3",
+      "type": "reported_citation",
+      "label": "AIR 1963 SUPREME COURT 1405"
+    },
+    {
+      "id": "query_Q04",
+      "type": "query",
+      "label": "Q04 - Search question"
+    },
+    {
+      "id": "passage_Q04_1",
+      "type": "passage",
+      "label": "Q04 relevant passage 1",
+      "exact_text": "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\". (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\". 11\n\n(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'. 10) In the light of the above principles, we are convinced from the materials on record that in the instant case, the appellant/plaintiff also had a genuine claim which was considered in great detail by the trial Court and supported by oral and documentary evidence. ",
+      "offset_start": 14456,
+      "offset_end": 15600,
+      "offset_unit": "Unicode codepoints, zero-based, end-exclusive"
+    },
+    {
+      "id": "document_sc-efbf193a24e75f12",
+      "type": "judgment",
+      "label": "R.L. Kalathia & Co vs State Of Gujarat",
+      "document_id": "sc-efbf193a24e75f12",
+      "court": "Supreme Court of India",
+      "decision_date": "2011-01-14",
+      "document_type": "judgment"
+    },
+    {
+      "id": "family_family-b8beb9d864ac80cb",
+      "type": "case_family",
+      "label": "Case family: family-b8beb9d864ac80cb"
+    },
+    {
+      "id": "citation_sc-efbf193a24e75f12_1",
+      "type": "reported_citation",
+      "label": "AIR 2011 SUPREME COURT 754"
+    },
+    {
+      "id": "citation_sc-efbf193a24e75f12_2",
+      "type": "reported_citation",
+      "label": "2011 AIR SCW 703"
+    },
+    {
+      "id": "citation_sc-efbf193a24e75f12_3",
+      "type": "reported_citation",
+      "label": "2011 (3) AIR JHAR R 241"
+    },
+    {
+      "id": "query_Q10",
+      "type": "query",
+      "label": "Q10 - Search question"
+    },
+    {
+      "id": "passage_Q10_1",
+      "type": "passage",
+      "label": "Q10 relevant passage 1",
+      "exact_text": "(v) A claimant makes a claim for a huge sum, by way of damages. The respondent disputes the claim. The claimant who is keen to have a settlement and avoid litigation, voluntarily reduces the claim and requests for settlement. The respondent agrees and settles the claim and obtains a full and final discharge voucher. Here even if the claimant might have agreed for settlement due to financial compulsions and commercial pressure or economic duress, the decision was his free choice. There was no threat, coercion or compulsion by the respondent. Therefore, the accord and satisfaction is binding and valid and there cannot be any subsequent claim or reference to arbitration.\n\n29. Let us now examine the receipt that has been taken in this case. ",
+      "offset_start": 63261,
+      "offset_end": 64008,
+      "offset_unit": "Unicode codepoints, zero-based, end-exclusive"
+    },
+    {
+      "id": "document_sc-ab2a746e4d3deaf9",
+      "type": "judgment",
+      "label": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "court": "Supreme Court of India",
+      "decision_date": "2008-09-18",
+      "document_type": "judgment"
+    },
+    {
+      "id": "family_family-43b8968773581a1b",
+      "type": "case_family",
+      "label": "Case family: family-43b8968773581a1b"
+    },
+    {
+      "id": "citation_sc-ab2a746e4d3deaf9_1",
+      "type": "reported_citation",
+      "label": "AIR 2009 SUPREME COURT 170"
+    },
+    {
+      "id": "citation_sc-ab2a746e4d3deaf9_2",
+      "type": "reported_citation",
+      "label": "2008 AIR SCW 7084"
+    },
+    {
+      "id": "citation_sc-ab2a746e4d3deaf9_3",
+      "type": "reported_citation",
+      "label": "2009 (1) AIR BOM R 104"
+    },
+    {
+      "id": "passage_Q10_2",
+      "type": "passage",
+      "label": "Q10 relevant passage 2",
+      "exact_text": "Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\". (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\". 11\n\n(iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing No Due Certificate'. 10) In the light of the above principles, we are convinced from the materials on record that in the instant case, the appellant/plaintiff also had a genuine claim which was considered in great detail by the trial Court and supported by oral and documentary evidence. ",
+      "offset_start": 14456,
+      "offset_end": 15600,
+      "offset_unit": "Unicode codepoints, zero-based, end-exclusive"
+    }
+  ],
+  "edges": [
+    {
+      "source": "query_Q01",
+      "target": "passage_Q01_1",
+      "relationship": "has_relevant_evidence"
+    },
+    {
+      "source": "passage_Q01_1",
+      "target": "document_sc-796c056cd27c4167",
+      "relationship": "found_in"
+    },
+    {
+      "source": "document_sc-796c056cd27c4167",
+      "target": "family_family-48d44e95f30ff85b",
+      "relationship": "belongs_to_case_family"
+    },
+    {
+      "source": "document_sc-796c056cd27c4167",
+      "target": "citation_sc-796c056cd27c4167_1",
+      "relationship": "has_reported_citation"
+    },
+    {
+      "source": "document_sc-796c056cd27c4167",
+      "target": "citation_sc-796c056cd27c4167_2",
+      "relationship": "has_reported_citation"
+    },
+    {
+      "source": "document_sc-796c056cd27c4167",
+      "target": "citation_sc-796c056cd27c4167_3",
+      "relationship": "has_reported_citation"
+    },
+    {
+      "source": "query_Q04",
+      "target": "passage_Q04_1",
+      "relationship": "has_relevant_evidence"
+    },
+    {
+      "source": "passage_Q04_1",
+      "target": "document_sc-efbf193a24e75f12",
+      "relationship": "found_in"
+    },
+    {
+      "source": "document_sc-efbf193a24e75f12",
+      "target": "family_family-b8beb9d864ac80cb",
+      "relationship": "belongs_to_case_family"
+    },
+    {
+      "source": "document_sc-efbf193a24e75f12",
+      "target": "citation_sc-efbf193a24e75f12_1",
+      "relationship": "has_reported_citation"
+    },
+    {
+      "source": "document_sc-efbf193a24e75f12",
+      "target": "citation_sc-efbf193a24e75f12_2",
+      "relationship": "has_reported_citation"
+    },
+    {
+      "source": "document_sc-efbf193a24e75f12",
+      "target": "citation_sc-efbf193a24e75f12_3",
+      "relationship": "has_reported_citation"
+    },
+    {
+      "source": "query_Q10",
+      "target": "passage_Q10_1",
+      "relationship": "has_relevant_evidence"
+    },
+    {
+      "source": "passage_Q10_1",
+      "target": "document_sc-ab2a746e4d3deaf9",
+      "relationship": "found_in"
+    },
+    {
+      "source": "document_sc-ab2a746e4d3deaf9",
+      "target": "family_family-43b8968773581a1b",
+      "relationship": "belongs_to_case_family"
+    },
+    {
+      "source": "document_sc-ab2a746e4d3deaf9",
+      "target": "citation_sc-ab2a746e4d3deaf9_1",
+      "relationship": "has_reported_citation"
+    },
+    {
+      "source": "document_sc-ab2a746e4d3deaf9",
+      "target": "citation_sc-ab2a746e4d3deaf9_2",
+      "relationship": "has_reported_citation"
+    },
+    {
+      "source": "document_sc-ab2a746e4d3deaf9",
+      "target": "citation_sc-ab2a746e4d3deaf9_3",
+      "relationship": "has_reported_citation"
+    },
+    {
+      "source": "query_Q10",
+      "target": "passage_Q10_2",
+      "relationship": "has_relevant_evidence"
+    },
+    {
+      "source": "passage_Q10_2",
+      "target": "document_sc-efbf193a24e75f12",
+      "relationship": "found_in"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "duplicate": [
+    {
+      "original": "/home/vishwani/Vaidh_Project/Applied_AI_Student_Pack/data/raw_pdfs/statute_contract_source_hi.pdf",
+      "alias": "/home/vishwani/Vaidh_Project/Applied_AI_Student_Pack/data/raw_pdfs/statute_contract_source_hi_duplicate.pdf",
+      "same_bytes": true,
+      "document_id": "statute-contract-source-hi"
+    }
+  ],
+  "revision": {
+    "original_version": "v1",
+    "corrected_version": "v2",
+    "original_dates": [
+      "28 March 2026",
+      "29 March 2026"
+    ],
+    "corrected_dates": [
+      "30 March 2026",
+      "29 March 2026",
+      "28 March 2026",
+      "30 March 2026"
+    ],
+    "original_still_available": true,
+    "newer_version_of_original": "v2"
+  },
+  "scope_a": {
+    "documents": [
+      "matter-a-petition",
+      "matter-a-response",
+      "matter-a-response"
+    ],
+    "meetings": [
+      "matter-a-meeting"
+    ]
+  },
+  "scope_b": {
+    "documents": [
+      "matter-b-note",
+      "matter-b-response"
+    ],
+    "meetings": []
+  },
+  "failure": {
+    "status": "limited_result",
+    "error_type": "RuntimeError",
+    "message": "Preferred model unavailable; request could not be completed.",
+    "trace_logged": true
+  },
+  "cache_isolation": {
+    "a_cache_contains_a_value": true,
+    "b_cache_contains_b_value": true,
+    "a_value_not_in_b_cache": true,
+    "b_value_not_in_a_cache": true
+  },
+  "meeting_minutes": {
+    "generated": true,
+    "correct_matter": true,
+    "correct_meeting": true,
+    "has_extracted_sections": true,
+    "minutes_cached": true,
+    "method": "extractive_rule_based",
+    "cross_matter_access_blocked": true
+  },
+  "privacy_checks": {
+    "matter_a_has_only_a_documents": true,
+    "matter_b_has_only_b_documents": true,
+    "matter_a_private_string_not_in_b": true
+  },
+  "status": "completed"
+}
