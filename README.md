@@ -133,10 +133,3 @@ Evaluation outputs are stored in `reports/`. The saved meeting classifier is `mo
 - Claim checking and generated meeting minutes require human review.
 
 Vaidh is an applied AI prototype for evidence organization and legal document research, not a replacement for professional legal judgment.
-
-## Responsible development
-
-The project uses established open-source libraries and locally executed models and tools. AI tools were used for development assistance, debugging, and documentation.
-
-**Core principle: Every important result should be traceable to its supporting evidence.**
-_
