@@ -1,5 +1,4 @@
-# Vaidh
-### An Evidence-Grounded AI Assistant for Legal Document Analysis
+# Vaidh - An Evidence-Grounded AI Assistant for Legal Document Analysis
 
 Vaidh is a local applied AI application that helps users review legal documents, compare conflicting statements, search legal case records, and verify claims against their original evidence.
 
