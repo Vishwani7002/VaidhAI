@@ -1,68 +1,142 @@
-Vaidh 
-Vaidh is a local applied AI project for legal document review and research. It is designed to help a user compare what parties say, find relevant material in a supplied legal corpus, and open the source behind each result.
+# Vaidh
+### An Evidence-Grounded AI Assistant for Legal Document Analysis
 
-Project status — PDF intake, payment comparison, and legal research are implemented. Passage reranker and meeting model training are pending.
+Vaidh is a local applied AI application that helps users review legal documents, compare conflicting statements, search legal case records, and verify claims against their original evidence.
 
-Development setup
-From the repository root on Windows, use Python 3.10 to create and verify the virtual environment. Python 3.10.11 was used for the initial setup.
+Its main goal is to make legal document analysis more transparent by connecting results to their sources, preserving document versions, and keeping client information separated.
 
-python --version
-python -m venv .venv
-.\.venv\Scripts\python.exe --version
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
-Open the local URL printed by Streamlit. Start in Client A, click a payment value to reveal its source, then select the corrected reply and use Open original reply citation to inspect the earlier version. Shared PDFs contains the four assigned public pages and a button to import the supplied Hindi duplicate.
+## Key features
 
-English and Hindi OCR
-Run setup once from an internet-enabled terminal. It fetches the English and Hindi model files into .vaidh/ocr/tessdata and uses native Tesseract when available. With Node.js and npm available, it can also install Tesseract.js under .vaidh/ocr/ without a system-wide Tesseract install. Tesseract language data · Tesseract.js local installation
+- **PDF processing:** Extracts text using PyMuPDF, with OCR support for English and Hindi documents.
+- **Entity extraction:** Identifies important information such as amounts, dates, organizations, and legal references.
+- **Legal research:** Combines BM25, TF-IDF/SVD retrieval, and Reciprocal Rank Fusion.
+- **Evidence graph:** Explores relationships between queries, passages, judgments, and case references.
+- **Passage reranking:** Trains and compares two relevance-model configurations.
+- **Claim checking:** Identifies supported, unsupported, conflicting, and insufficiently evidenced claims.
+- **Meeting intelligence:** Uses a trained contextual classifier to identify meeting roles and generate source-linked minutes.
+- **Client isolation:** Separates documents, meetings, and cached results by client matter.
 
-.\.venv\Scripts\python.exe -m vaidh.setup_ocr
-.\.venv\Scripts\python.exe -m vaidh.evaluate_intake --ocr
-For a manual download, save eng.traineddata and hin.traineddata to .vaidh/ocr/tessdata/ and rerun setup. To use a native executable outside PATH, set VAIDH_TESSERACT to its full path. OCR runs locally on the page image. In the source viewer, choose Automatic for fallback on blank or damaged native text, or choose OCR to read the rendered page directly.
+## Technology stack
 
-With both local models installed, Vaidh uses Hindi first and English second on Hindi pages so it can read Latin invoice references. The two-page Tesseract.js benchmark recorded 0 edits in 318 reference characters for English (0% CER) and 2 edits in 307 for Hindi (0.65% CER). Both scans preserved the invoice reference, payment amounts, and negation. Character counts use Unicode NFC and collapsed whitespace.
+Python · Streamlit · PyMuPDF · Tesseract OCR · spaCy · NumPy · pandas · scikit-learn
 
-The bundled PDFs keep their manifest IDs and versions. New uploads and their aliases are held in the active Streamlit session. The payment extractor covers explicit English assertions and leaves missing dates blank.
+## Setup and run
 
-Local data
-If you have the supplied assessment pack, place its data/ directory at the repository root and retain the directory structure. The assessment materials and data stay local and are ignored by Git.
+**Requirements:** Python, pip, and the supplied assessment dataset. Tesseract with English and Hindi language data is required for the native OCR workflow.
 
-Path	Purpose
-data/clean_corpus/	Shared search corpus with 244 records and case-family split metadata.
-data/raw_pdfs/	Statute PDFs and English and Hindi scans for extraction checks.
-data/matters/	Synthetic client documents, including original and corrected versions.
-data/meetings/	Source transcripts and labeled train, development, and public evaluation splits.
-data/evaluation/ and data/references/	Search, OCR, and evidence-checking fixtures.
-data/required_inputs.json defines the required PDFs and physical page numbers. The separately supplied DATA_FORMAT.md describes the record schemas and source offsets.
+From the project root:
 
-Legal research
-Build the local dense index and run the benchmark from the repository root.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-.\.venv\Scripts\python.exe -m vaidh.search_index
-.\.venv\Scripts\python.exe -m vaidh.evaluate_search
-Add --download to the first command to fetch the pinned sentence-transformers/all-MiniLM-L6-v2 snapshot. This also restores a missing model when the embeddings already exist. Indexing uses the CPU by default. Add --device cuda for index construction if your PyTorch installation and GPU support it. The app serves search on the CPU and offers Sparse search when the dense model or index is unavailable. Generated embeddings and evaluation output are stored in the ignored .vaidh/ directory.
+On Windows, activate the environment using:
 
-Open Legal research in Streamlit, then enter a question or select one of the supplied evaluation questions. In Client A, Client A petition derives a question from the PDF and searches the same public corpus. Compare graph off and on is available with Hybrid. Select an answer citation or passage to inspect its exact corpus text and the original physical PDF page where a source mapping exists.
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-Sparse uses BM25, Dense uses normalized MiniLM embeddings, and Hybrid combines their ranks using reciprocal rank fusion. Court, date, and document-type filters apply before ranking and to graph results. A court or date constraint excludes a record with unknown metadata for that constraint. The ten-case evaluation matches a retrieved passage by document ID and text hash, with at least half the reference span covered. It saves top-five results and computes Recall@5 and MRR@5. Graph evaluation uses Q01, Q08, and Q09 with one ten-record graph. The extractive answers show exact source excerpts and can leave a question unanswered when the retrieved passages provide too little evidence.
+Place the supplied `data/` directory in the repository root, preserving its original structure.
 
-The full index covers 244 records and 1,000,000 words across 8,795 passages. The ten-case run produced these results.
+## Project structure
 
-Method	Recall@5	MRR@5
-Sparse	0.500	0.433
-Dense	0.300	0.300
-Hybrid	0.550	0.360
-With the graph enabled, mean MRR@5 on the three graph cases rose from 0.400 to 0.500 and Recall@5 stayed at 0.667. The supporting passage for Q01 moved from fifth to second. In Q08, all methods ranked the expected judgment first, but none of their top five passages covered half the reference span. The per-case rankings and source offsets are saved to .vaidh/search-evaluation.json.
+```text
+vaidh_app/
+├── app.py
+├── requirements.txt
+├── README.md
+├── src/
+├── models/
+├── reports/
+└── data/
+    ├── clean_corpus/
+    ├── raw_pdfs/
+    ├── matters/
+    ├── meetings/
+    ├── evaluation/
+    └── references/
+```
 
-Intake checks
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m vaidh.evaluate_intake
-.\.venv\Scripts\python.exe -m vaidh.evaluate_intake --ocr
-The native entity check matched 13 of 17 annotated spans across two supplied pages (100% precision, 76.5% recall, 86.7% F1). The four misses were organization mentions in headings or outside the rule's subject position. This sample covers amounts, dates, and organizations. With Tesseract installed, --ocr also reports per-scan character error rates using Unicode NFC and collapsed whitespace.
+- `src/` – Processing, retrieval, claim checking, training, and evaluation code.
+- `models/` – Saved model checkpoints.
+- `reports/` – Evaluation results, predictions, and logs.
+- `data/` – Supplied legal corpus, documents, transcripts, and evaluation fixtures.
 
-Project scope
-Extract text and key details from PDFs. Detect identical uploads and keep citations tied to the document version and source location, including after a correction.
-Compare sparse, dense, and hybrid retrieval. Answer typed and petition-derived questions with sources, and measure whether following links between legal sources improves retrieval.
-Train a passage relevance scorer from checked question–passage pairs. Hold out whole case families for validation and compare both model configurations on the same public candidate pools.
-Compare payment assertions against their cited passages and preserve missing values. Fine-tune a contextual meeting-role classifier and use predicted roles to produce source-linked minutes.
-Apply matter scope to documents, transcripts, minutes, and cached results. Check version changes and failure handling, and measure retrieval quality, latency, and memory.
+## Evaluation results
+
+### Legal retrieval
+
+The shared corpus contains 244 records and approximately one million words.
+
+| Method | Recall@5 | MRR@5 |
+|---|---:|---:|
+| BM25 | 0.95 | 0.95 |
+| TF-IDF/SVD | 1.00 | 0.875 |
+| Hybrid RRF | 1.00 | 0.90 |
+
+### Passage reranker
+
+Two logistic-regression configurations were evaluated on held-out case families.
+
+| Configuration | Validation MRR@5 |
+|---|---:|
+| A (C = 0.1) | 0.8667 |
+| B (C = 1.0) | 0.9000 |
+
+Pure reranking achieved MRR@5 of 0.625, while hybrid-plus-reranker fusion restored the baseline MRR@5 of 0.900. The experiment showed that reranking did not improve the existing hybrid system.
+
+### Meeting classifier
+
+The model was trained using 80 transcripts and evaluated on 10 public evaluation transcripts.
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.5905 |
+| Macro-F1 | 0.5912 |
+
+### Other checks
+
+- OCR overall character error rate: 1.59% on the controlled English and Hindi scan samples.
+- Claim checker: 9 of 9 supplied test cases matched expected decisions.
+- Client isolation: Scenario tests verified separation of Client A and Client B documents and meeting information.
+
+These results apply to the supplied evaluation datasets and should not be interpreted as guarantees of general legal accuracy.
+
+## Training and evaluation
+
+The main scripts are located in `src/`.
+
+```bash
+python src/create_reranker_training_pairs.py
+python src/create_reranker_validation_pairs.py
+python src/prepare_reranker_passages.py
+python src/prepare_reranker_dev.py
+python src/train_reranker.py
+
+python src/train_meeting_classifier.py
+python src/compare_meeting_models.py
+python src/evaluate_meeting_classifier.py
+```
+
+Use the supplied training and development splits. Keep public evaluation data separate from training.
+
+Evaluation outputs are stored in `reports/`. The saved meeting classifier is `models/meeting_role_classifier.pkl`.
+
+## Limitations
+
+- Hindi named-entity extraction is limited.
+- Retrieval evaluation uses a small set of supplied questions.
+- The passage reranker did not outperform the hybrid baseline.
+- Meeting classification performance varies across labels.
+- Claim checking and generated meeting minutes require human review.
+
+Vaidh is an applied AI prototype for evidence organization and legal document research, not a replacement for professional legal judgment.
+
+## Responsible development
+
+The project uses established open-source libraries and locally executed models and tools. AI tools were used for development assistance, debugging, and documentation.
+
+**Core principle: Every important result should be traceable to its supporting evidence.**
