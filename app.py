@@ -1,13 +1,136 @@
-
 import streamlit as st
 import sys
 from pathlib import Path
 
-# Import project modules
+# --------------------------------------------------
+# PROJECT MODULES
+# --------------------------------------------------
+
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 import scenario_manager as sm
 import uploaded_document_qa as qa
+import legal_research as lr
+
+
+# --------------------------------------------------
+# LEGAL RESEARCH ENGINE
+# --------------------------------------------------
+
+@st.cache_resource(show_spinner="Loading legal research corpus and search models...")
+def get_legal_research_engine():
+    return lr.LegalResearchEngine()
+
+
+def get_pdf_url(document):
+    """
+    Return the original PDF URL when the corpus contains one.
+    Does not use a judgment webpage URL as a PDF link.
+    """
+    provenance = document.get("provenance", {})
+
+    if isinstance(provenance, dict):
+        for key in ("pdf_url", "source_pdf_url"):
+            value = provenance.get(key)
+            if isinstance(value, str) and value.startswith(("http://", "https://")):
+                return value
+
+    if isinstance(provenance, list):
+        for item in provenance:
+            if isinstance(item, dict):
+                for key in ("pdf_url", "source_pdf_url"):
+                    value = item.get(key)
+                    if isinstance(value, str) and value.startswith(("http://", "https://")):
+                        return value
+
+    for key in ("pdf_url", "source_pdf_url"):
+        value = document.get(key)
+        if isinstance(value, str) and value.startswith(("http://", "https://")):
+            return value
+
+    return None
+
+
+def show_research_results(engine, results, key_prefix):
+    """Display retrieved documents and allow exact passage inspection."""
+
+    if not results:
+        st.info("No matching results were found.")
+        return
+
+    options = {}
+
+    for index, item in enumerate(results):
+        label = (
+            f"{index + 1}. {item['title']} "
+            f"({item['document_id']})"
+        )
+        options[label] = item
+
+    selected_label = st.selectbox(
+        "Select a result to inspect its evidence",
+        options=list(options.keys()),
+        key=f"{key_prefix}_selection"
+    )
+
+    selected = options[selected_label]
+
+    st.markdown(f"**{selected['title']}**")
+    st.write("Document ID:", selected["document_id"])
+    st.write("Court:", selected["court"])
+    st.write("Decision date:", selected["decision_date"])
+    st.write("Retrieval source:", selected["retrieval_source"])
+    st.write("Retrieval score:", round(selected["score"], 5))
+
+    passage = selected.get("passage")
+
+    if not passage:
+        st.warning("No passage could be extracted for this result.")
+        return
+
+    st.markdown("#### Retrieved passage")
+
+    st.text_area(
+        "Exact text from the public corpus",
+        value=passage["text"],
+        height=250,
+        key=f"{key_prefix}_passage"
+    )
+
+    st.caption(
+        f"Corpus character offsets: "
+        f"{passage['offset_start']}–{passage['offset_end']}"
+    )
+
+    pages = passage.get("pages", [])
+
+    if pages:
+        document = engine.document_map.get(
+            selected["document_id"], {}
+        )
+
+        pdf_url = get_pdf_url(document)
+
+        st.markdown("**Original PDF page mapping**")
+
+        for page in pages:
+            st.write(f"Original PDF page: {page}")
+
+            if pdf_url:
+                st.markdown(
+                    f"[Open original PDF at page {page}]"
+                    f"({pdf_url}#page={page})"
+                )
+            else:
+                st.caption(
+                    "Page mapping is available, but an original PDF URL "
+                    "is not available in the corpus."
+                )
+    else:
+        st.caption(
+            "Original PDF page mapping is unavailable for this document. "
+            "The passage above is from the public text corpus."
+        )
 
 
 # --------------------------------------------------
@@ -85,7 +208,6 @@ if uploaded_file is not None:
 
         pages_key = f"uploaded_pages_{matter_id}_{safe_filename}"
 
-        # Extract PDF text
         if st.button(
             "Extract text from uploaded PDF",
             key=f"extract_{matter_id}_{safe_filename}"
@@ -106,7 +228,6 @@ if uploaded_file is not None:
             except Exception as e:
                 st.error(f"PDF processing failed: {e}")
 
-        # Display extracted pages
         if pages_key in st.session_state:
 
             for page in st.session_state[pages_key]:
@@ -139,9 +260,7 @@ if uploaded_file is not None:
 
         st.divider()
 
-        st.subheader(
-            "Ask Questions About Your Uploaded PDF"
-        )
+        st.subheader("Ask Questions About Your Uploaded PDF")
 
         question = st.text_input(
             "Enter your question",
@@ -240,9 +359,7 @@ try:
 
         else:
 
-            st.caption(
-                "Document loaded from this client's cache."
-            )
+            st.caption("Document loaded from this client's cache.")
 
         st.write("**Selected client:**", matter_id)
         st.write("**Document:**", result["document_id"])
@@ -317,15 +434,212 @@ try:
                 )
 
             with st.expander(meeting["document_id"]):
-
                 st.text(meeting_text)
 
     else:
 
-        st.info(
-            "No private meeting records for this client."
-        )
+        st.info("No private meeting records for this client.")
 
 except Exception as e:
 
     st.error(f"Meeting records loading error: {e}")
+
+
+st.divider()
+
+
+# --------------------------------------------------
+# LEGAL RESEARCH
+# --------------------------------------------------
+
+st.title("⚖️ Legal Research")
+st.write(
+    "Search the public legal corpus, compare Hybrid retrieval with "
+    "case-family graph expansion, and inspect the source passages."
+)
+
+st.info(
+    "Legal Research searches the public corpus. Client documents are not "
+    "added to the public corpus or shared between clients."
+)
+
+try:
+
+    engine = get_legal_research_engine()
+
+    st.caption(
+        f"Public corpus loaded: {len(engine.documents)} documents"
+    )
+
+    research_mode = st.radio(
+        "Choose your question source",
+        [
+            "Enter my own question",
+            "Use an evaluation question",
+            "Suggest a question from Client A petition"
+        ],
+        key="legal_research_mode"
+    )
+
+    question = ""
+
+    if research_mode == "Enter my own question":
+
+        question = st.text_area(
+            "Enter your legal research question",
+            key="legal_question"
+        )
+
+    elif research_mode == "Use an evaluation question":
+
+        evaluation_questions = engine.load_evaluation_questions()
+
+        question_options = {
+            (
+                f"{item['query_id']} - "
+                f"{item['question']}"
+            ): item["question"]
+            for item in evaluation_questions
+        }
+
+        selected_question = st.selectbox(
+            "Select an evaluation question",
+            options=list(question_options.keys()),
+            key="selected_evaluation_question"
+        )
+
+        question = question_options[selected_question]
+
+        st.text_area(
+            "Selected research question",
+            value=question,
+            height=100,
+            disabled=True,
+            key="evaluation_question_display"
+        )
+
+    else:
+
+        if matter_id != "matter-a":
+
+            st.warning(
+                "This question-suggestion feature is available only "
+                "when Client A is selected."
+            )
+
+        else:
+
+            if st.button(
+                "Suggest question from Client A petition",
+                key="suggest_petition_question"
+            ):
+
+                try:
+                    suggestion = engine.suggest_question_from_petition()
+                    st.session_state["legal_question"] = suggestion
+                    st.success(
+                        "A question suggestion was created. "
+                        "You can edit it before searching."
+                    )
+
+                except Exception as e:
+                    st.error(f"Could not read Client A petition: {e}")
+
+            question = st.text_area(
+                "Edit the suggested research question",
+                key="legal_question"
+            )
+
+            st.caption(
+                "The suggestion uses keyword extraction from the petition. "
+                "It is not an AI-generated legal interpretation."
+            )
+
+    if st.button(
+        "Search Public Legal Corpus",
+        type="primary",
+        key="run_legal_research"
+    ):
+
+        if not question.strip():
+
+            st.warning("Please enter or select a research question.")
+
+        else:
+
+            with st.spinner("Searching the public legal corpus..."):
+
+                hybrid_results = engine.search(
+                    question.strip(),
+                    graph_enabled=False
+                )
+
+                graph_results = engine.search(
+                    question.strip(),
+                    graph_enabled=True
+                )
+
+                st.session_state["legal_research_question"] = question.strip()
+                st.session_state["legal_hybrid_results"] = hybrid_results
+                st.session_state["legal_graph_results"] = graph_results
+
+    # Display the most recently submitted search
+    if (
+        "legal_research_question" in st.session_state
+        and "legal_hybrid_results" in st.session_state
+    ):
+
+        st.markdown("### Search question")
+        st.write(st.session_state["legal_research_question"])
+
+        st.markdown("### Compare retrieval methods")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            st.subheader("Hybrid retrieval")
+            st.caption(
+                "Combines sparse BM25 and dense LSA rankings "
+                "using Reciprocal Rank Fusion."
+            )
+
+            show_research_results(
+                engine,
+                st.session_state["legal_hybrid_results"],
+                "hybrid_results"
+            )
+
+        with col2:
+
+            st.subheader("Hybrid + Case-family graph")
+            st.caption(
+                "Starts with Hybrid results and expands using shared "
+                "case-family identifiers."
+            )
+
+            show_research_results(
+                engine,
+                st.session_state["legal_graph_results"],
+                "graph_results"
+            )
+
+        st.caption(
+            "Graph expansion uses shared case-family identifiers. "
+            "It does not establish that one judgment directly cites another."
+        )
+
+        st.warning(
+            "These are retrieved legal passages for research assistance, "
+            "not verified legal advice or a determination of current law. "
+            "Check the original source before relying on a passage."
+        )
+
+except Exception as e:
+
+    st.error(f"Legal Research could not be loaded: {e}")
+    st.info(
+        "Check that the public corpus exists and that "
+        "src/legal_research.py is available."
+    )
+

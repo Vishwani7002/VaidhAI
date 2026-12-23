@@ -1,5 +1,7 @@
 import json
 import re
+import pickle
+import csv
 from pathlib import Path
 
 import numpy as np
@@ -226,6 +228,66 @@ best_model = models[best_name]
 
 print("\nBest configuration:", best_name)
 
+# Save the validation-selected reranker and its fitted vectorizer.
+checkpoint = {
+    "model": best_model,
+    "vectorizer": vectorizer,
+    "best_configuration": best_name,
+    "validation_mrr_at_5": validation_results[best_name],
+    "all_validation_results": validation_results,
+    "settings": {
+        "algorithm": "LogisticRegression",
+        "configurations": {"A_C0.1": 0.1, "B_C1.0": 1.0},
+        "class_weight": "balanced",
+        "max_iter": 2000,
+        "random_state": 42,
+        "tfidf_ngram_range": (1, 2),
+        "tfidf_max_features": 12000,
+        "features": [
+            "tfidf_cosine_similarity",
+            "query_token_overlap",
+            "jaccard_similarity",
+            "log_passage_length",
+            "log_question_length",
+        ],
+    },
+}
+
+with open(OUTPUT_DIR / "reranker_best.pkl", "wb") as f:
+    pickle.dump(checkpoint, f)
+
+# Save both configurations in a comparison table.
+with open(
+    OUTPUT_DIR / "reranker_config_comparison.csv",
+    "w",
+    newline="",
+    encoding="utf-8",
+) as f:
+    writer = csv.writer(f)
+    writer.writerow([
+        "configuration",
+        "C",
+        "class_weight",
+        "max_iter",
+        "random_state",
+        "validation_mrr_at_5",
+        "selected",
+    ])
+
+    for name, c_value in [("A_C0.1", 0.1), ("B_C1.0", 1.0)]:
+        writer.writerow([
+            name,
+            c_value,
+            "balanced",
+            2000,
+            42,
+            f"{validation_results[name]:.4f}",
+            name == best_name,
+        ])
+
+print("Saved selected reranker checkpoint.")
+print("Saved configuration comparison table.")
+
 
 # --------------------------------------------------
 # BASELINE VALIDATION MRR
@@ -393,6 +455,13 @@ for result in retrieval_results:
     reranked_ids = [
         item["document_id"] for item in reranked
     ]
+
+    # Store explicit ranks in prediction output.
+    for rank, item in enumerate(pure_reranked, start=1):
+        item["rank"] = rank
+
+    for rank, item in enumerate(reranked, start=1):
+        item["rank"] = rank
 
     def reciprocal_rank(ranked_ids):
         for rank, doc_id in enumerate(ranked_ids[:5], start=1):

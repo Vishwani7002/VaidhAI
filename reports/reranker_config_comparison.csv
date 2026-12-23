@@ -1,0 +1,3 @@
+configuration,C,class_weight,max_iter,random_state,validation_mrr_at_5,selected
+A_C0.1,0.1,balanced,2000,42,0.8667,False
+B_C1.0,1.0,balanced,2000,42,0.9000,True
