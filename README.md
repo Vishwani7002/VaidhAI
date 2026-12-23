@@ -160,7 +160,7 @@ The application uses local CPU-based processing and does not require a GPU or pa
 Clone the repository or copy the project folder.
 
 ```bash
-git clone <YOUR_PRIVATE_REPOSITORY_URL>
+git clone https://github.com/Vishwani7002/VaidhAI.git
 cd vaidh_app
 ```
 
@@ -369,37 +369,7 @@ Measure optimized process memory:
 /usr/bin/time -v python src/measure_index_memory.py optimized
 ```
 
-## 10. Model Checkpoints and Reproducibility
-
-The following trained checkpoints are provided:
-
-| Checkpoint | Description |
-|---|---|
-| `meeting_role_classifier.pkl` | Meeting-role classification model |
-| `reranker_best.pkl` | Validation-selected passage reranker and fitted vectorizer |
-
-The checkpoints can be loaded locally without contacting an external model API.
-
-To verify the reranker checkpoint:
-
-```bash
-python - <<'PY'
-import pickle
-
-with open("models/reranker_best.pkl", "rb") as f:
-    bundle = pickle.load(f)
-
-print("Checkpoint loaded successfully")
-print("Selected configuration:", bundle["best_configuration"])
-print("Validation MRR@5:", bundle["validation_mrr_at_5"])
-PY
-```
-
-To reproduce the model results, run the corresponding training and evaluation scripts in Section 9.
-
-Training scripts may overwrite existing checkpoints and evaluation outputs. Keep a copy of the supplied checkpoints if you want to preserve the original submitted models.
-
-## 11. Evaluation Results
+## 10. Evaluation Results
 
 ### Retrieval Evaluation
 
