@@ -55,3 +55,5 @@ RuntimeError: Simulated preferred model unavailable
 2026-12-22 12:06:56,508 INFO Cached result for matter-b: document:matter-b-note:v1
 2026-12-22 12:19:35,678 INFO Cached result for matter-a: document:matter-a-petition:v1
 2026-12-22 12:19:35,681 INFO Cached result for matter-a: meeting:matter-a-meeting
+2026-12-22 22:04:15,157 INFO Cached result for matter-a: document:matter-a-petition:v1
+2026-12-22 22:04:15,167 INFO Cached result for matter-a: meeting:matter-a-meeting
