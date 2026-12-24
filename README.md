@@ -132,9 +132,6 @@ vaidh_app/
 │
 └── uploads/
 ```
-
-Generated reports and additional evaluation files may also be present in the `reports/` directory.
-
 ## 5. System Requirements
 
 ### Software
@@ -144,8 +141,6 @@ Generated reports and additional evaluation files may also be present in the `re
 - Tesseract OCR.
 - Git (for cloning the repository).
 - Ubuntu/Linux or another compatible operating system.
-
-The development environment used Python 3.14.
 
 ### Hardware
 
@@ -163,8 +158,6 @@ Clone the repository or copy the project folder.
 git clone https://github.com/Vishwani7002/VaidhAI.git
 cd vaidh_app
 ```
-
-If the repository is private, the reviewer must have authorized access. Alternatively, use the submitted project ZIP.
 
 ### Step 2 – Create a virtual environment
 
@@ -204,7 +197,7 @@ The language list should include `eng` and `hin`.
 python -m spacy download en_core_web_sm
 ```
 
-This model is used for English named-entity extraction. Hindi named-entity recognition is not fully supported by the current configuration.
+This model is used for English named-entity extraction.
 
 ## 7. Dataset Setup
 
@@ -232,10 +225,6 @@ The development environment used:
 
 The project scripts use dataset-relative paths for accessing documents.
 
-**Important:** If the dataset is placed in another directory, update the configured dataset path in the relevant source module before running the application.
-
-The dataset is supplied separately from the application code. Do not replace original assessment files with modified or synthetic documents.
-
 ## 8. Running the Application
 
 Activate the virtual environment:
@@ -249,8 +238,6 @@ Start the application:
 ```bash
 streamlit run app.py
 ```
-
-Streamlit displays a local URL in the terminal. Open that URL in a browser.
 
 ### Application functionality
 
@@ -268,8 +255,6 @@ The interface provides:
 Search results are intended to help users inspect relevant material and original evidence. They are not automatic legal conclusions.
 
 ## 9. Running Evaluation Scripts
-
-Run the following commands from the project root with the virtual environment activated.
 
 ### Task 1 – PDF Processing and OCR
 
